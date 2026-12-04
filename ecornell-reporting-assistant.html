@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yiqi Chen’s UX design and Vue dashboard implementation for an eCornell-sponsored AI reporting prototype.">
+  <title>eCornell AI Reporting Assistant — Yiqi Chen</title>
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/dunes-case.css">
+  <link rel="stylesheet" href="assets/css/ux-theme.css">
+  <link rel="stylesheet" href="assets/css/ux-project-detail.css">
+  <link rel="stylesheet" href="assets/css/ecornell-case.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dunes-page ux-detail-page">
+  <a class="skip-link" href="#case-main">Skip to case study</a>
+  <header class="dunes-nav">
+    <a href="index.html#portfolio" data-selected-work-back>← Back</a>
+  </header>
+  <main id="case-main">
+    <section class="dunes-hero ecornell-hero" aria-labelledby="case-title">
+      <div class="ecornell-hero-copy">
+        <p class="dunes-kicker">Cornell MPS team project · Sponsored by eCornell · Sep–Dec 2026</p>
+        <h1 id="case-title">eCornell AI Reporting Assistant</h1>
+        <p class="dunes-intro">Our team built a prototype to help eCornell admins create and review reports on learner progress.</p>
+        <div class="ecornell-role">
+          <strong>My role · UX and Admin Workflow Designer</strong>
+          <p>I wrote the interview guide and led the analysis of how admins create reports. I designed and prototyped the report workflow and built the dashboard in Vue.</p>
+        </div>
+      </div>
+      <figure class="ecornell-figure">
+        <a href="eCornell%20AI%20Reporting%20Assistant/dashboard-overview.png" target="_blank" rel="noopener" title="Open full-size image">
+          <img src="eCornell%20AI%20Reporting%20Assistant/dashboard-overview.png" alt="Final Vue dashboard with enrollment and completion metrics, a Needs attention section, and contract cards" width="2940" height="1670" fetchpriority="high">
+        </a>
+      </figure>
+    </section>
+
+    <section class="dunes-section" aria-labelledby="create-title">
+      <h2 id="create-title">Two ways to create a report</h2>
+      <p>Admins can choose from six templates or describe what they need in chat.</p>
+      <div class="dunes-demo ecornell-demo">
+        <div class="dunes-demo-tabs" role="tablist" aria-labelledby="create-title" hidden>
+          <button type="button" role="tab" id="tab-templates" aria-controls="panel-templates">Templates</button>
+          <button type="button" role="tab" id="tab-chat" aria-controls="panel-chat">AI chat</button>
+        </div>
+        <div class="dunes-journeys-video ecornell-gallery">
+          <div class="ecornell-gallery-panel" id="panel-templates">
+            <figure class="ecornell-figure">
+              <a href="eCornell%20AI%20Reporting%20Assistant/report-template-selection.png" target="_blank" rel="noopener" title="Open full-size image">
+                <img src="eCornell%20AI%20Reporting%20Assistant/report-template-selection.png" alt="New Report screen with six template cards above a prompt field" width="2940" height="1670" loading="lazy">
+              </a>
+            </figure>
+            <figure class="ecornell-figure">
+              <a href="eCornell%20AI%20Reporting%20Assistant/report-template-configuration.png" target="_blank" rel="noopener" title="Open full-size image">
+                <img src="eCornell%20AI%20Reporting%20Assistant/report-template-configuration.png" alt="At-risk report configuration with organization, contracts, risk date, and audience settings" width="2940" height="1670" loading="lazy">
+              </a>
+              <figcaption>Admins choose which contracts to include and who the report is for.</figcaption>
+            </figure>
+          </div>
+          <div class="ecornell-gallery-panel" id="panel-chat">
+            <figure class="ecornell-figure">
+              <a href="eCornell%20AI%20Reporting%20Assistant/chat-report-confirmation.png" target="_blank" rel="noopener" title="Open full-size image">
+                <img src="eCornell%20AI%20Reporting%20Assistant/chat-report-confirmation.png" alt="Chat shows a completion-rate question and asks the administrator to confirm the suggested Program Progress Report settings" width="2940" height="1670" loading="lazy">
+              </a>
+              <figcaption>Admins can check or change the settings before chat creates a standard report.</figcaption>
+            </figure>
+            <figure class="ecornell-figure">
+              <a href="eCornell%20AI%20Reporting%20Assistant/chat-custom-report-result.png" target="_blank" rel="noopener" title="Open full-size image">
+                <img src="eCornell%20AI%20Reporting%20Assistant/chat-custom-report-result.png" alt="A request for enrollment rate by contract returns a bar chart and data table directly in chat" width="2940" height="1670" loading="lazy">
+              </a>
+              <figcaption>Chat shows the result as a chart and a table.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dunes-section" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">Information Architecture</h2>
+      <div class="ecornell-screens">
+        <figure class="ecornell-figure">
+          <a href="eCornell%20AI%20Reporting%20Assistant/reporting-information-architecture.jpg" target="_blank" rel="noopener" title="Open full-size image">
+            <img src="eCornell%20AI%20Reporting%20Assistant/reporting-information-architecture.jpg" alt="Design-stage workflow showing templates and chat as entry points, with standard reports sharing a detail view and connecting to report history, version history, and comparison" width="1920" height="1080" loading="lazy">
+          </a>
+          <figcaption>How templates, chat, and report history fit together.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="dunes-section" aria-labelledby="review-title">
+      <h2 id="review-title">Review and verify the results</h2>
+      <p>Admins can preview, compare, and export standard reports the same way, whether they start with a template or chat. I designed Data Notes to show how metrics are calculated and gave admins access to the records behind the numbers.</p>
+      <div class="dunes-demo ecornell-demo">
+        <div class="dunes-demo-tabs" role="tablist" aria-labelledby="review-title" hidden>
+          <button type="button" role="tab" id="tab-preview" aria-controls="panel-preview">Preview &amp; edit</button>
+          <button type="button" role="tab" id="tab-compare" aria-controls="panel-compare">Compare</button>
+          <button type="button" role="tab" id="tab-metrics" aria-controls="panel-metrics">Metric definitions</button>
+        </div>
+        <div class="dunes-journeys-video ecornell-gallery">
+          <div class="ecornell-gallery-panel" id="panel-preview">
+            <figure class="ecornell-figure">
+              <a href="eCornell%20AI%20Reporting%20Assistant/report-preview.png" target="_blank" rel="noopener" title="Open full-size image">
+                <img src="eCornell%20AI%20Reporting%20Assistant/report-preview.png" alt="Completion and Milestone report preview with key findings, a Data Notes tab, and a download control" width="2940" height="1670" loading="lazy">
+              </a>
+            </figure>
+            <figure class="ecornell-figure">
+              <a href="eCornell%20AI%20Reporting%20Assistant/report-edit-settings.png" target="_blank" rel="noopener" title="Open full-size image">
+                <img src="eCornell%20AI%20Reporting%20Assistant/report-edit-settings.png" alt="Report preview next to a panel for changing the contracts, reporting period, trend length, and audience" width="2940" height="1670" loading="lazy">
+              </a>
+            </figure>
+          </div>
+          <div class="ecornell-gallery-panel" id="panel-compare">
+            <figure class="ecornell-figure">
+              <a href="eCornell%20AI%20Reporting%20Assistant/report-comparison-results.png" target="_blank" rel="noopener" title="Open full-size image">
+                <img src="eCornell%20AI%20Reporting%20Assistant/report-comparison-results.png" alt="Baseline and comparison reports above a summary of changes and a before-and-after metrics table" width="2940" height="1670" loading="lazy">
+              </a>
+            </figure>
+          </div>
+          <div class="ecornell-gallery-panel" id="panel-metrics">
+            <figure class="ecornell-figure">
+              <a href="eCornell%20AI%20Reporting%20Assistant/dashboard-activity-rate-definition.png" target="_blank" rel="noopener" title="Open full-size image">
+                <img src="eCornell%20AI%20Reporting%20Assistant/dashboard-activity-rate-definition.png" alt="Dashboard overview with a tooltip explaining how the learner activity rate is calculated" width="2940" height="1670" loading="lazy">
+              </a>
+              <figcaption>The tooltip shows how the activity rate is calculated.</figcaption>
+            </figure>
+            <figure class="ecornell-figure">
+              <a href="eCornell%20AI%20Reporting%20Assistant/dashboard-at-risk-learners.png" target="_blank" rel="noopener" title="Open full-size image">
+                <img src="eCornell%20AI%20Reporting%20Assistant/dashboard-at-risk-learners.png" alt="At-risk learners panel with High and Medium risk filters and a link to create a report" width="2940" height="1670" loading="lazy">
+              </a>
+              <figcaption>Admins can open the list of flagged learners from the dashboard.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dunes-section" aria-labelledby="dashboard-title">
+      <h2 id="dashboard-title">From report history to a dashboard</h2>
+      <p>The old home page mainly showed recent reports. After client feedback, I redesigned and built a Vue dashboard so admins could track key metrics over time across contracts.</p>
+      <div class="ecornell-screens">
+        <figure class="ecornell-figure">
+          <a href="eCornell%20AI%20Reporting%20Assistant/dashboard-before-wireframe.jpg" target="_blank" rel="noopener" title="Open full-size image">
+            <img src="eCornell%20AI%20Reporting%20Assistant/dashboard-before-wireframe.jpg" alt="Early home screen wireframe with data refresh notices and a list of recent reports" width="2160" height="1350" loading="lazy">
+          </a>
+          <figcaption>Before · Recent reports</figcaption>
+        </figure>
+        <figure class="ecornell-figure">
+          <a href="eCornell%20AI%20Reporting%20Assistant/dashboard-overview.png" target="_blank" rel="noopener" title="Open full-size image">
+            <img src="eCornell%20AI%20Reporting%20Assistant/dashboard-overview.png" alt="Redesigned Vue dashboard with enrollment and completion metrics, a Needs attention section, and contract cards" width="2940" height="1670" loading="lazy">
+          </a>
+          <figcaption>After · Dashboard overview</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- TODO: Add a view-only link or PDF here if the team presentation is cleared for public sharing. -->
+  </main>
+  <script src="assets/js/dunes-case.js" defer></script>
+  <script src="assets/js/selected-work-context.js"></script>
+</body>
+</html>
