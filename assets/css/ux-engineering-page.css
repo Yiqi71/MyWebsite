@@ -1,0 +1,328 @@
+.ux-engineering-page {
+  --ux-paper: #f6f5f2;
+  --ux-ink: #171715;
+  --ux-muted: #615f59;
+  --ux-line: #cfcdc6;
+  --ux-rule: 1px dashed var(--ux-line);
+  --ux-gutter: clamp(20px, 4.45vw, 76px);
+  --ux-rail-inset: 20px;
+  --ux-column-gap: clamp(24px, 3.35vw, 48px);
+  background: var(--ux-paper);
+  color: var(--ux-ink);
+  font: 400 1.0625rem/1.55 Inter, system-ui, sans-serif;
+}
+
+.ux-engineering-page * {
+  box-sizing: border-box;
+}
+
+.ux-engineering-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ux-engineering-page a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+
+.ux-engineering-page a:focus-visible {
+  outline: 2px solid var(--ux-ink);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  left: 12px;
+  padding: 10px 14px;
+  background: var(--ux-paper);
+  transform: translateY(calc(-100% - 20px));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.ux-header,
+.ux-main,
+.ux-footer {
+  width: min(1360px, calc(100% - 2 * (var(--ux-gutter) - var(--ux-rail-inset))));
+  margin-inline: auto;
+  padding-inline: var(--ux-rail-inset);
+  border-inline: var(--ux-rule);
+}
+
+.ux-header,
+.ux-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  min-height: 72px;
+  font-size: 0.9375rem;
+}
+
+.ux-header {
+  border-bottom: var(--ux-rule);
+}
+
+.ux-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.ux-header nav,
+.ux-actions,
+.ux-card-links,
+.ux-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.ux-header nav {
+  gap: 8px 32px;
+  color: var(--ux-muted);
+}
+
+.ux-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ux-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px var(--ux-column-gap);
+  padding-block: clamp(32px, 3.35vw, 48px);
+}
+
+.ux-lede {
+  max-width: 400px;
+  color: var(--ux-muted);
+}
+
+.ux-actions {
+  flex-shrink: 0;
+}
+
+.ux-actions .ux-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 2px;
+  background: var(--ux-ink);
+  color: var(--ux-paper);
+}
+
+.ux-actions .ux-button:hover {
+  background: #34342f;
+  text-decoration: none;
+}
+
+.ux-section {
+  padding-block: 32px clamp(56px, 6vw, 88px);
+  border-top: var(--ux-rule);
+  scroll-margin-top: 20px;
+}
+
+.ux-section-tag {
+  margin-bottom: 24px;
+  color: #706e67;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ux-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 20px var(--ux-column-gap);
+}
+
+.ux-card + .ux-card {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: var(--ux-rule);
+}
+
+.ux-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ux-card h3 {
+  font-size: clamp(1.5625rem, 2.1vw, 1.875rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.ux-project-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.ux-card + .ux-card .ux-project-link::after {
+  top: 32px;
+}
+
+.ux-engineering-page .ux-project-link:focus-visible {
+  outline: none;
+}
+
+.ux-project-link:focus-visible::after {
+  outline: 2px solid var(--ux-ink);
+  outline-offset: 4px;
+}
+
+.ux-card:has(.ux-project-link:hover) h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.ux-card-meta {
+  margin-top: 8px;
+  color: var(--ux-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.ux-card-description {
+  max-width: 450px;
+  margin-top: 12px;
+}
+
+.ux-card-links,
+.ux-about-links {
+  margin-top: 20px;
+}
+
+.ux-resource-link {
+  position: relative;
+  z-index: 1;
+}
+
+.ux-all-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(28px, 4vw, 64px);
+}
+
+@media (min-width: 40rem) {
+  .ux-all-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .ux-all-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ux-all-grid a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 16px;
+  border-bottom: var(--ux-rule);
+  font-size: 1.125rem;
+}
+
+.ux-all-grid a > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ux-all-grid small {
+  flex: 0 0 auto;
+  max-width: 42%;
+  color: var(--ux-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.ux-all-note {
+  margin-top: 16px;
+  color: var(--ux-muted);
+}
+
+.ux-all-note a {
+  text-decoration: underline;
+}
+
+.ux-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px var(--ux-column-gap);
+}
+
+.ux-about .ux-section-tag {
+  align-self: start;
+  margin-bottom: 0;
+}
+
+.ux-about p {
+  max-width: 480px;
+}
+
+.ux-footer {
+  border-top: var(--ux-rule);
+  color: var(--ux-muted);
+}
+
+@media (max-width: 760px) {
+  .ux-engineering-page {
+    --ux-gutter: 20px;
+    --ux-rail-inset: 0px;
+    font-size: 1rem;
+  }
+
+  .ux-header,
+  .ux-main,
+  .ux-footer {
+    border-inline: 0;
+  }
+
+  .ux-header {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    padding-block: 16px;
+  }
+
+  .ux-header nav {
+    column-gap: 20px;
+    font-size: 0.875rem;
+  }
+
+  .ux-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ux-card,
+  .ux-about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

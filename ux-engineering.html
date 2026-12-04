@@ -4,15 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Selected UX engineering and product design work by Yiqi Chen.">
-  <title>Selected Work — Yiqi Chen</title>
+  <title>UX Engineering — Yiqi Chen</title>
   <link rel="stylesheet" href="assets/css/reset.css">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/ux-engineering.css">
+  <link rel="stylesheet" href="assets/css/ux-engineering-page.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="ux-page">
+<body class="ux-engineering-page">
   <a class="skip-link" href="#selected">Skip to work</a>
   <header id="top" class="ux-header">
     <a class="ux-name" href="index.html#portfolio" aria-label="Yiqi Chen, full portfolio">Yiqi Chen</a>
@@ -23,49 +22,76 @@
     </nav>
   </header>
 
-  <main>
-    <section class="ux-hero" aria-label="UX engineering portfolio introduction">
-      <p class="ux-eyebrow">Selected work · UX engineering</p>
+  <main class="ux-main">
+    <section class="ux-hero" aria-labelledby="page-title">
+      <h1 id="page-title" class="ux-visually-hidden">UX Engineering</h1>
       <p class="ux-lede">I’m Yiqi, a Master of Professional Studies (MPS) student in Information Science at Cornell. My work spans product design, interface prototyping, and front-end development.</p>
       <div class="ux-actions">
         <a class="ux-button" href="Yiqi_Chen_Resume_UX_Engineer.pdf" target="_blank" rel="noopener">View resume <span aria-hidden="true">↗</span></a>
-        <a class="ux-text-link" href="https://github.com/Yiqi71" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="ux-text-link" href="https://github.com/Yiqi71" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
     <section id="selected" class="ux-section" aria-labelledby="selected-title">
-      <div class="ux-section-heading"><p class="ux-eyebrow">01 / Selected Work</p><h2 id="selected-title">Five ways I work across design and code.</h2></div>
+      <h2 id="selected-title" class="ux-section-tag">Selected Work</h2>
       <div class="ux-feature-grid">
         <article class="ux-card">
-          <a class="ux-card-hit" href="dunes-dictionary.html" aria-label="View Dunes Dictionary case study"></a>
-          <div class="ux-media"><img src="DunesDictionary/cover.png" alt="Dunes Dictionary concept map with the Mal d’archive entry open" loading="eager"></div>
-          <div class="ux-card-copy"><div class="ux-card-head"><span class="ux-card-index"><span class="ux-number">01</span><span class="ux-year"><time datetime="2025-08">Aug</time>–<time datetime="2025-10">Oct 2025</time></span></span><span class="ux-status-list"><span class="ux-status">Launched website</span><span class="ux-status">Full-stack development</span></span></div><h3>Dunes Dictionary</h3><p>An interactive dictionary and connected concept map. I contributed to the UI/UX and independently built the public website and admin tools for analytics and Excel-based content updates as part of a six-person team.</p><div class="ux-card-links"><a class="ux-resource-link" href="https://dunes-dictionary.com/" target="_blank" rel="noopener noreferrer">Live site ↗</a><a class="ux-resource-link" href="https://github.com/Yiqi71/dunes_dictionary_public" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
+          <div class="ux-media"><img src="DunesDictionary/cover.png" alt="Dunes Dictionary concept map with the Mal d’archive entry open" fetchpriority="high" width="2940" height="1846"></div>
+          <div class="ux-card-copy">
+            <h3><a class="ux-project-link" href="dunes-dictionary.html">Dunes Dictionary</a></h3>
+            <p class="ux-card-meta"><time datetime="2025-08">Aug</time>–<time datetime="2025-10">Oct 2025</time> · Launched website · Full-stack development</p>
+            <p class="ux-card-description">An interactive dictionary and connected concept map. I contributed to the UI/UX and independently built the public website and admin tools for analytics and Excel-based content updates as part of a six-person team.</p>
+            <div class="ux-card-links">
+              <a class="ux-resource-link" href="https://dunes-dictionary.com/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+              <a class="ux-resource-link" href="https://github.com/Yiqi71/dunes_dictionary_public" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
         </article>
         <article class="ux-card">
-          <a class="ux-card-hit" href="portfolio-detail.html?id=portfolio-4" aria-label="View Behind the Ad Slot case study"></a>
-          <div class="ux-media"><img src="PortfolioPics/behind-ad-slot-cover.png" alt="Two people viewing the Behind the Ad Slot product recommendation website on a monitor" loading="lazy"></div>
-          <div class="ux-card-copy"><div class="ux-card-head"><span class="ux-card-index"><span class="ux-number">02</span><span class="ux-year"><time datetime="2025-11">Nov</time>–<time datetime="2025-12">Dec 2025</time></span></span><span class="ux-status">AI-powered website</span></div><h3>Behind the Ad Slot</h3><p>A website that uses an AI API to identify the styles of an outfit and its surroundings, then recommends real products. An informal evaluation explored how recommendation metrics might affect purchase interest.</p></div>
-        </article>
-        <article class="ux-card ux-waybox">
-          <a class="ux-card-hit" href="waybox.html" aria-label="View Waybox case study"></a>
-          <div class="ux-media ux-waybox-media"><img src="PortfolioPics/waybox-cover.png" alt="Waybox driving companion concept shown on a laptop and mobile screens" loading="lazy"></div>
-          <div class="ux-card-copy"><div class="ux-card-head"><span class="ux-card-index"><span class="ux-number">03</span><span class="ux-year"><time datetime="2026">2026</time> · ongoing</span></span><span class="ux-status-list"><span class="ux-status">Website live</span><span class="ux-status">App in design</span></span></div><h3>Waybox</h3><p>Leading UX across the live website and a connected-device app in design. My work covers the website UX and part of its UI, plus the app’s flows and interfaces.</p></div>
+          <div class="ux-media"><img src="PortfolioPics/behind-ad-slot-cover.png" alt="Two people viewing the Behind the Ad Slot product recommendation website on a monitor" loading="lazy" width="1962" height="1220"></div>
+          <div class="ux-card-copy">
+            <h3><a class="ux-project-link" href="portfolio-detail.html?id=portfolio-4">Behind the Ad Slot</a></h3>
+            <p class="ux-card-meta"><time datetime="2025-11">Nov</time>–<time datetime="2025-12">Dec 2025</time> · AI-powered website</p>
+            <p class="ux-card-description">A website that uses an AI API to identify the styles of an outfit and its surroundings, then recommends real products. An informal evaluation explored how recommendation metrics might affect purchase interest.</p>
+          </div>
         </article>
         <article class="ux-card">
-          <a class="ux-card-hit" href="hi.html" aria-label="View Hi project"></a>
-          <div class="ux-media"><img src="ProjectPics/hi_1.png" alt="Interactive 3D character from the Hi~ website" loading="lazy"></div>
-          <div class="ux-card-copy"><div class="ux-card-head"><span class="ux-card-index"><span class="ux-number">04</span><time class="ux-year" datetime="2025-04">Apr 2025</time></span><span class="ux-status">Interactive website</span></div><h3>Hi~</h3><p>A playful, responsive 3D web character built with Three.js in 24 hours.</p><div class="ux-card-links"><a class="ux-resource-link" href="https://hunban.vercel.app" target="_blank" rel="noopener noreferrer">Live site ↗</a><a class="ux-resource-link" href="https://github.com/Yiqi71/Hunban" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
+          <div class="ux-media"><img src="PortfolioPics/waybox-cover.png" alt="Waybox driving companion concept shown on a laptop and mobile screens" loading="lazy" width="1583" height="994"></div>
+          <div class="ux-card-copy">
+            <h3><a class="ux-project-link" href="waybox.html">Waybox</a></h3>
+            <p class="ux-card-meta"><time datetime="2026">2026</time> · ongoing · Website live · App in design</p>
+            <p class="ux-card-description">Leading UX across the live website and a connected-device app in design. My work covers the website UX and part of its UI, plus the app’s flows and interfaces.</p>
+          </div>
         </article>
         <article class="ux-card">
-          <a class="ux-card-hit" href="quantum-atlas.html" aria-label="View The Quantum Atlas project"></a>
-          <div class="ux-media"><img src="ProjectPics/QC-webpage_1.jpg" alt="The Quantum Atlas science visualization website" loading="lazy"></div>
-          <div class="ux-card-copy"><div class="ux-card-head"><span class="ux-card-index"><span class="ux-number">05</span><time class="ux-year" datetime="2025-02">Feb 2025</time></span><span class="ux-status">Front-end development</span></div><h3>The Quantum Atlas</h3><p>An interactive science visualization website. I built the front end, responsive layouts, and interface interactions for this team project.</p><div class="ux-card-links"><a class="ux-resource-link" href="https://quantumatlas.vercel.app" target="_blank" rel="noopener noreferrer">Live site ↗</a><a class="ux-resource-link" href="https://github.com/Yiqi71/The-Quantum-Atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
+          <div class="ux-media"><img src="ProjectPics/hi_1.png" alt="Interactive 3D character from the Hi~ website" loading="lazy" width="2518" height="1280"></div>
+          <div class="ux-card-copy">
+            <h3><a class="ux-project-link" href="hi.html">Hi~</a></h3>
+            <p class="ux-card-meta"><time datetime="2025-04">Apr 2025</time> · Interactive website</p>
+            <p class="ux-card-description">A playful, responsive 3D web character built with Three.js in 24 hours.</p>
+            <div class="ux-card-links">
+              <a class="ux-resource-link" href="https://hunban.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+              <a class="ux-resource-link" href="https://github.com/Yiqi71/Hunban" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="ux-card">
+          <div class="ux-media"><img src="ProjectPics/QC-webpage_1.jpg" alt="The Quantum Atlas science visualization website" loading="lazy" width="1495" height="1091"></div>
+          <div class="ux-card-copy">
+            <h3><a class="ux-project-link" href="quantum-atlas.html">The Quantum Atlas</a></h3>
+            <p class="ux-card-meta"><time datetime="2025-02">Feb 2025</time> · Front-end development</p>
+            <p class="ux-card-description">An interactive science visualization website. I built the front end, responsive layouts, and interface interactions for this team project.</p>
+            <div class="ux-card-links">
+              <a class="ux-resource-link" href="https://quantumatlas.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+              <a class="ux-resource-link" href="https://github.com/Yiqi71/The-Quantum-Atlas" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
         </article>
       </div>
     </section>
 
     <section id="all-works" class="ux-section ux-all" aria-labelledby="all-title">
-      <div class="ux-section-heading"><p class="ux-eyebrow">02 / All Works</p><h2 id="all-title">Explore the full collection.</h2><p>Selected projects and more experiments in design, development, and interaction.</p></div>
+      <h2 id="all-title" class="ux-section-tag">All Works</h2>
       <div class="ux-all-grid" id="all-works-grid">
         <a href="dunes-dictionary.html"><span>Dunes Dictionary</span><small>Selected work ↗</small></a>
         <a href="portfolio-detail.html?id=portfolio-4"><span>Behind the Ad Slot</span><small>Selected work ↗</small></a>
@@ -80,7 +106,7 @@
     </section>
 
     <section id="about" class="ux-section ux-about" aria-labelledby="about-title">
-      <div><p class="ux-eyebrow">03 / About</p><h2 id="about-title">Hi, I’m Yiqi.</h2></div>
+      <h2 id="about-title" class="ux-section-tag">About</h2>
       <div><p>I’m a Master of Professional Studies student in Information Science at Cornell University and a graduate of NYU IMA. I work across research, product design, and front-end development to make interactive ideas tangible.</p><div class="ux-about-links"><a href="index.html#about">Visit my full portfolio ↗</a><a href="mailto:imyiqichen@163.com">Get in touch ↗</a></div></div>
     </section>
   </main>
