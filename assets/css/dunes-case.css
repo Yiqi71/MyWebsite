@@ -6,7 +6,7 @@ html { scroll-behavior: smooth; }
 .skip-link:focus { top: 12px; }
 .dunes-nav { display: flex; justify-content: space-between; gap: 20px; padding: 24px clamp(20px, 5vw, 80px); border-bottom: 1px solid rgba(57,55,57,.2); font-weight: 700; }
 .dunes-nav a:hover, .dunes-final a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.dunes-page main { display: block; margin: 0 !important; }
+.dunes-page main { display: block; margin-top: 0 !important; }
 .dunes-hero, .dunes-section { width: min(100% - 40px, 1180px); margin-inline: auto; }
 .dunes-hero { padding: clamp(60px, 8vw, 110px) 0 90px; }
 .dunes-kicker { margin: 0 0 22px; color: #755f56; font: 700 13px/1.4 "Manrope",sans-serif; letter-spacing: .12em; text-transform: uppercase; }

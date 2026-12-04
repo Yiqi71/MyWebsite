@@ -1,17 +1,3 @@
-.ux-engineering-page {
-  --ux-paper: #f6f5f2;
-  --ux-ink: #171715;
-  --ux-muted: #615f59;
-  --ux-line: #cfcdc6;
-  --ux-rule: 1px dashed var(--ux-line);
-  --ux-gutter: clamp(20px, 4.45vw, 76px);
-  --ux-rail-inset: 20px;
-  --ux-column-gap: clamp(24px, 3.35vw, 48px);
-  background: var(--ux-paper);
-  color: var(--ux-ink);
-  font: 400 1.0625rem/1.55 Inter, system-ui, sans-serif;
-}
-
 .ux-engineering-page * {
   box-sizing: border-box;
 }
@@ -48,7 +34,7 @@
 .ux-header,
 .ux-main,
 .ux-footer {
-  width: min(1360px, calc(100% - 2 * (var(--ux-gutter) - var(--ux-rail-inset))));
+  width: var(--ux-frame);
   margin-inline: auto;
   padding-inline: var(--ux-rail-inset);
   border-inline: var(--ux-rule);
@@ -140,7 +126,7 @@
 
 .ux-section-tag {
   margin-bottom: 24px;
-  color: #706e67;
+  color: var(--ux-label);
   font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.4;
@@ -291,12 +277,6 @@
 }
 
 @media (max-width: 760px) {
-  .ux-engineering-page {
-    --ux-gutter: 20px;
-    --ux-rail-inset: 0px;
-    font-size: 1rem;
-  }
-
   .ux-header,
   .ux-main,
   .ux-footer {

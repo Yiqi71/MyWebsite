@@ -1,0 +1,24 @@
+:is(.ux-engineering-page, .ux-detail-page) {
+  --ux-paper: #f6f5f2;
+  --ux-ink: #171715;
+  --ux-muted: #615f59;
+  --ux-label: #706e67;
+  --ux-line: #cfcdc6;
+  --ux-rule: 1px dashed var(--ux-line);
+  --ux-gutter: clamp(20px, 4.45vw, 76px);
+  --ux-rail-inset: 20px;
+  --ux-column-gap: clamp(24px, 3.35vw, 48px);
+  --ux-frame: min(1360px, calc(100% - 2 * (var(--ux-gutter) - var(--ux-rail-inset))));
+  --ux-font: Inter, system-ui, sans-serif;
+  background: var(--ux-paper);
+  color: var(--ux-ink);
+  font: 400 1.0625rem/1.55 var(--ux-font);
+}
+
+@media (max-width: 760px) {
+  :is(.ux-engineering-page, .ux-detail-page) {
+    --ux-gutter: 20px;
+    --ux-rail-inset: 0px;
+    font-size: 1rem;
+  }
+}

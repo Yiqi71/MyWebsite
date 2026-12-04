@@ -8,11 +8,13 @@
   <link rel="stylesheet" href="assets/css/reset.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/dunes-case.css">
+  <link rel="stylesheet" href="assets/css/ux-theme.css">
+  <link rel="stylesheet" href="assets/css/ux-project-detail.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="dunes-page dunes-dictionary-page">
+<body class="dunes-page dunes-dictionary-page ux-detail-page">
   <a class="skip-link" href="#case-main">Skip to case study</a>
   <header class="dunes-nav"><a href="index.html#portfolio" data-selected-work-back>← Back</a></header>
   <main id="case-main">
@@ -28,33 +30,40 @@
     </section>
 
     <section class="dunes-section dunes-problem" aria-labelledby="challenge-title">
-      <p class="dunes-kicker">01 / The interaction challenge</p>
+      <p class="dunes-kicker">The interaction challenge</p>
       <h2 id="challenge-title">A dictionary for lookup and exploration.</h2>
       <p>Unfamiliar, jargon-heavy terms can make new subjects feel intimidating. Online information is often fragmented across disconnected sources, making it difficult to build a coherent understanding. Dunes Dictionary helps learners understand key concepts, trace echoes across disciplines, move between related entries, and uncover the connections that bind them.</p>
     </section>
 
     <section class="dunes-section" aria-labelledby="journeys-title">
-      <p class="dunes-kicker">02 / Three ways in</p>
+      <p class="dunes-kicker">Three ways in</p>
       <h2 id="journeys-title">One map, three entry points.</h2>
       <p class="dunes-section-lede">Visitors can arrive at a concept through a search, a related entry, or the map itself. Each path leads back to the same connected dictionary.</p>
-      <div class="dunes-journeys dunes-journeys-video">
-        <article>
-          <div class="dunes-journey-copy"><span>01 / Search</span><h3>Find a known term.</h3><p>Search in Chinese or English, choose a result, and let the map move to its entry.</p></div>
-          <video controls playsinline preload="none" poster="DunesDictionary/cover.png" aria-label="Search result locating and opening a dictionary entry"><source src="DunesDictionary/search-locate-read-web.mp4" type="video/mp4">Your browser cannot play this clip. <a href="DunesDictionary/search-locate-read-web.mp4">Download the search demonstration</a>.</video>
-        </article>
-        <article>
-          <div class="dunes-journey-copy"><span>02 / Connections</span><h3>Follow an idea.</h3><p>Open a related term from an entry and continue reading without returning to the search results.</p></div>
-          <video controls playsinline preload="none" poster="DunesDictionary/cover.png" aria-label="Following a related term from one dictionary entry to another"><source src="DunesDictionary/read-connect-continue-web.mp4" type="video/mp4">Your browser cannot play this clip. <a href="DunesDictionary/read-connect-continue-web.mp4">Download the connection demonstration</a>.</video>
-        </article>
-        <article>
-          <div class="dunes-journey-copy"><span>03 / Map</span><h3>Browse what catches your eye.</h3><p>Move through the visual map, choose a concept, and open its entry to learn more.</p></div>
-          <video controls playsinline preload="none" poster="DunesDictionary/cover.png" aria-label="Browsing the dictionary map and choosing a concept"><source src="DunesDictionary/worldmap-browse-choose-web.mp4" type="video/mp4">Your browser cannot play this clip. <a href="DunesDictionary/worldmap-browse-choose-web.mp4">Download the map demonstration</a>.</video>
-        </article>
+      <div class="dunes-demo">
+        <div class="dunes-demo-tabs" role="tablist" aria-labelledby="journeys-title" hidden>
+          <button type="button" role="tab" id="dunes-tab-search" aria-controls="dunes-demo-search">Search</button>
+          <button type="button" role="tab" id="dunes-tab-connections" aria-controls="dunes-demo-connections">Connections</button>
+          <button type="button" role="tab" id="dunes-tab-map" aria-controls="dunes-demo-map">Map</button>
+        </div>
+        <div class="dunes-journeys dunes-journeys-video">
+          <article id="dunes-demo-search">
+            <div class="dunes-journey-copy"><span>Search</span><h3>Find a known term.</h3><p>Search in Chinese or English, choose a result, and let the map move to its entry.</p></div>
+            <video controls playsinline preload="none" poster="DunesDictionary/cover.png" aria-label="Search result locating and opening a dictionary entry"><source src="DunesDictionary/search-locate-read-web.mp4" type="video/mp4">Your browser cannot play this clip. <a href="DunesDictionary/search-locate-read-web.mp4">Download the search demonstration</a>.</video>
+          </article>
+          <article id="dunes-demo-connections">
+            <div class="dunes-journey-copy"><span>Connections</span><h3>Follow an idea.</h3><p>Open a related term from an entry and continue reading without returning to the search results.</p></div>
+            <video controls playsinline preload="none" poster="DunesDictionary/cover.png" aria-label="Following a related term from one dictionary entry to another"><source src="DunesDictionary/read-connect-continue-web.mp4" type="video/mp4">Your browser cannot play this clip. <a href="DunesDictionary/read-connect-continue-web.mp4">Download the connection demonstration</a>.</video>
+          </article>
+          <article id="dunes-demo-map">
+            <div class="dunes-journey-copy"><span>Map</span><h3>Browse what catches your eye.</h3><p>Move through the visual map, choose a concept, and open its entry to learn more.</p></div>
+            <video controls playsinline preload="none" poster="DunesDictionary/cover.png" aria-label="Browsing the dictionary map and choosing a concept"><source src="DunesDictionary/worldmap-browse-choose-web.mp4" type="video/mp4">Your browser cannot play this clip. <a href="DunesDictionary/worldmap-browse-choose-web.mp4">Download the map demonstration</a>.</video>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="dunes-section" aria-labelledby="architecture-title">
-      <p class="dunes-kicker">03 / How I built it</p>
+      <p class="dunes-kicker">How I built it</p>
       <h2 id="architecture-title">The public site and admin workflow.</h2>
       <p class="dunes-section-lede">I built the interactive public site with HTML, CSS, JavaScript, and Canvas, plus a separate admin site for analytics and content updates.</p>
       <div class="dunes-flow-group">
@@ -87,7 +96,7 @@
     </section>
 
     <section class="dunes-section" aria-labelledby="future-title">
-      <p class="dunes-kicker">04 / Future steps</p>
+      <p class="dunes-kicker">Future steps</p>
       <h2 id="future-title">An integrated editing workspace.</h2>
       <div class="dunes-architecture dunes-planned" role="img" aria-label="Future workflow: editors create and revise entries in a workspace on the existing server; entries move from JSON files into a database, then published content reaches the public site.">
         <div class="dunes-flow">
@@ -100,7 +109,7 @@
       </div>
     </section>
 
-    <section class="dunes-section dunes-final" aria-labelledby="iteration-title"><p class="dunes-kicker">05 / Iteration &amp; limits</p><h2 id="iteration-title">Launched, with room to grow.</h2><p>I refined the motion between entries. For the project’s presentation in <em>Next Culture Producer, Season 4: Text</em>, a Chanel Culture Fund and Power Station of Art initiative, I adapted the site for offline iPad interaction without admin tracking and for automatic playback on a large display.</p><div class="dunes-link-list"><a href="https://dunes-dictionary.com/" target="_blank" rel="noopener noreferrer">Public website ↗</a><a href="https://github.com/Yiqi71/dunes_dictionary_public" target="_blank" rel="noopener noreferrer">Public code ↗</a></div></section>
+    <section class="dunes-section dunes-final" aria-labelledby="iteration-title"><p class="dunes-kicker">Iteration &amp; limits</p><h2 id="iteration-title">Launched, with room to grow.</h2><p>I refined the motion between entries. For the project’s presentation in <em>Next Culture Producer, Season 4: Text</em>, a Chanel Culture Fund and Power Station of Art initiative, I adapted the site for offline iPad interaction without admin tracking and for automatic playback on a large display.</p><div class="dunes-link-list"><a href="https://dunes-dictionary.com/" target="_blank" rel="noopener noreferrer">Public website ↗</a><a href="https://github.com/Yiqi71/dunes_dictionary_public" target="_blank" rel="noopener noreferrer">Public code ↗</a></div></section>
   </main>
   <script src="assets/js/dunes-case.js" defer></script>
   <script src="assets/js/selected-work-context.js"></script>

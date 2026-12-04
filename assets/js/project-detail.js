@@ -20,13 +20,13 @@ fetch("data/projects.json")
       const detailHtml = renderDetailBlocks(project.detail);
       document.title = project.title;
       document.getElementById('project-detail').innerHTML = `
-        <img src="${project.image}" alt="${project.title}" width="600">
-        <div>
+        <div class="project-detail-summary">
           <h1>${project.title}</h1>
           <p>${project.description}</p>
           <p>${project.group}</p>
           <p>${project.date}</p>
         </div>
+        <img src="${project.image}" alt="${project.title}" width="600">
       ` + detailHtml;
     } else {
       document.getElementById('project-detail').innerHTML = "<p>Coming soon...</p>";
