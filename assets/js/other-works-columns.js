@@ -33,7 +33,7 @@ function applyOtherWorksColumns(options = {}) {
         return () => {};
     }
 
-    main.className = "other-works-columns";
+    main.className = "ux-main other-works-columns";
     pageBody.classList.add("other-works-columns");
     main.innerHTML = `
         <div class="column interaction-column">

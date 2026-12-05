@@ -1,11 +1,3 @@
-body.other-works-columns {
-    overflow: hidden;
-}
-
-body.other-works-columns footer {
-    display: none;
-}
-
 main.other-works-columns {
     display: flex;
     gap: 30px;
@@ -103,14 +95,6 @@ main.other-works-columns .column-content {
 }
 
 @media(max-width: 650px) {
-    body.other-works-columns {
-        overflow: auto;
-    }
-
-    body.other-works-columns footer {
-        display: block;
-    }
-
     main.other-works-columns {
         flex-direction: column;
         height: auto;

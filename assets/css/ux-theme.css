@@ -1,4 +1,4 @@
-:is(.ux-engineering-page, .ux-detail-page) {
+:is(.ux-engineering-page, .ux-detail-page, .ux-index-page) {
   --ux-paper: #f6f5f2;
   --ux-ink: #171715;
   --ux-muted: #615f59;
@@ -16,7 +16,7 @@
 }
 
 @media (max-width: 760px) {
-  :is(.ux-engineering-page, .ux-detail-page) {
+  :is(.ux-engineering-page, .ux-detail-page, .ux-index-page) {
     --ux-gutter: 20px;
     --ux-rail-inset: 0px;
     font-size: 1rem;

@@ -1,18 +1,18 @@
-.ux-engineering-page * {
+:is(.ux-engineering-page, .ux-index-page) * {
   box-sizing: border-box;
 }
 
-.ux-engineering-page a {
+:is(.ux-engineering-page, .ux-index-page) a {
   color: inherit;
   text-decoration: none;
 }
 
-.ux-engineering-page a:hover {
+:is(.ux-engineering-page, .ux-index-page) a:hover {
   text-decoration: underline;
   text-underline-offset: 0.23em;
 }
 
-.ux-engineering-page a:focus-visible {
+:is(.ux-engineering-page, .ux-index-page) a:focus-visible {
   outline: 2px solid var(--ux-ink);
   outline-offset: 4px;
 }
@@ -168,7 +168,7 @@
   top: 32px;
 }
 
-.ux-engineering-page .ux-project-link:focus-visible {
+:is(.ux-engineering-page, .ux-portfolio) .ux-project-link:focus-visible {
   outline: none;
 }
 
@@ -202,6 +202,176 @@
 .ux-resource-link {
   position: relative;
   z-index: 1;
+}
+
+.index-header.ux-header #tags a {
+  font: inherit;
+  scroll-margin-top: 100px;
+}
+
+.index-header.ux-header #tags a[aria-current] {
+  color: var(--ux-ink);
+  font-weight: 600;
+}
+
+.ux-index-page main.ux-main {
+  width: var(--ux-frame);
+  margin-top: 0 !important;
+}
+
+.ux-index-page :is(.ux-portfolio, .ux-index-about, main.other-works-rows) {
+  display: block;
+  max-width: none;
+}
+
+.ux-index-page main > .ux-section:first-child {
+  border-top: 0;
+}
+
+.ux-index-page main :is(h2, h3, p) {
+  font-family: inherit;
+}
+
+.ux-index-page main p {
+  letter-spacing: normal;
+}
+
+.ux-index-about h1 {
+  font: 500 clamp(1.625rem, 2.5vw, 2.25rem)/1.25 var(--ux-font);
+  letter-spacing: -0.025em;
+}
+
+.ux-index-about .ux-about > div > p {
+  margin-top: 16px;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--ux-muted);
+}
+
+.ux-index-page :is(.other-works-section-title, .column-title) {
+  color: var(--ux-ink);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+}
+
+.ux-index-page :is(.other-works-section-desc, .column-desc) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ux-muted);
+  font-size: 0.9375rem;
+}
+
+.ux-index-page .other-works-row {
+  gap: var(--ux-column-gap);
+  margin-top: 12px;
+}
+
+.ux-index-page .ux-other-card {
+  flex: 0 0 min(400px, 86%);
+  min-width: 0;
+}
+
+.ux-other-card a {
+  display: block;
+}
+
+.ux-other-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #eeede8;
+}
+
+.ux-other-card h3 {
+  margin-top: 12px;
+  font-size: 1.125rem;
+}
+
+.ux-other-card > p:last-child {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+}
+
+.ux-index-page :is(.other-works-row, .ux-other-card a):focus-visible {
+  outline: 2px solid var(--ux-ink);
+  outline-offset: -2px;
+}
+
+.ux-index-page main.other-works-columns {
+  flex-wrap: nowrap;
+  height: auto;
+  padding-block: 32px clamp(56px, 6vw, 88px);
+}
+
+.ux-index-page .other-works-columns .column-title {
+  background: var(--ux-paper);
+}
+
+.ux-index-page .column-content {
+  margin-top: 20px;
+}
+
+.ux-index-page .column-content .ux-other-card {
+  flex: none;
+}
+
+.index-contact-footer.ux-footer {
+  display: block;
+  padding-block: clamp(24px, 3.35vw, 48px);
+}
+
+.index-contact-footer.ux-footer :is(.footer-top .left, .footer-bottom) {
+  display: none;
+}
+
+.index-contact-footer.ux-footer .footer-top .right {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px var(--ux-column-gap);
+}
+
+.index-contact-footer.ux-footer .footer-title {
+  margin: 0;
+  color: var(--ux-label);
+  font: 700 0.8125rem/1.4 var(--ux-font);
+}
+
+.index-contact-footer.ux-footer .footer-links {
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  overflow-wrap: anywhere;
+}
+
+.index-contact-footer.ux-footer .footer-links div {
+  gap: 8px;
+}
+
+.index-contact-footer.ux-footer .footer-links a {
+  font-size: inherit;
+}
+
+.index-contact-footer.ux-footer .footer-links a:hover {
+  color: var(--ux-ink);
+}
+
+.ux-portfolio h1 {
+  font: 400 clamp(2.375rem, 4.45vw, 4rem)/1.08 var(--ux-font);
+  letter-spacing: -0.035em;
+}
+
+.ux-portfolio .ux-card-description {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.ux-portfolio .ux-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: #eeede8;
+  color: var(--ux-muted);
+  font-size: clamp(1.5rem, 4vw, 3rem);
 }
 
 .ux-all-grid {
@@ -302,7 +472,8 @@
   }
 
   .ux-card,
-  .ux-about {
+  .ux-about,
+  .index-contact-footer.ux-footer .footer-top .right {
     grid-template-columns: minmax(0, 1fr);
   }
 }

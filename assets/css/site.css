@@ -66,7 +66,8 @@ h3,
     line-height: 1.2;
 }
 
-menu {
+menu,
+.index-header:not(.ux-header) {
     height: 60px;
     width: 100%;
     display: flex;
@@ -77,7 +78,8 @@ menu {
     z-index: 10;
 }
 
-menu section {
+menu section,
+.index-header:not(.ux-header) {
     height: 60px;
     width: 100%;
     padding-inline: clamp(16px, 4vw, 80px);
@@ -91,14 +93,14 @@ menu section {
 
 
 
-menu section #tags {
+:is(menu section, .index-header:not(.ux-header)) #tags {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 40px;
 }
 
-menu section #tags a {
+:is(menu section, .index-header:not(.ux-header)) #tags a {
     margin: 0;
     padding: 0;
     padding-bottom: 5px;
@@ -483,12 +485,13 @@ main.other-works-columns .project-media {
         font-size: 18px;
     }
 
-    menu section {
+    menu section,
+    .index-header:not(.ux-header) {
         padding-inline: clamp(12px, 5vw, 24px);
         /* background-color: aqua; */
     }
 
-    menu section #tags {
+    :is(menu section, .index-header:not(.ux-header)) #tags {
         gap: 20px;
     }
 
@@ -557,7 +560,8 @@ main.other-works-columns .project-media {
 }
 
 @media(min-width: 651px) {
-    menu section{
+    menu section,
+    .index-header:not(.ux-header) {
         padding-inline: clamp(20px, 4vw, 80px);
     }
 
