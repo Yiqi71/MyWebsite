@@ -219,7 +219,7 @@
   margin-top: 0 !important;
 }
 
-.ux-index-page :is(.ux-portfolio, .ux-index-about, main.other-works-rows) {
+.ux-index-page :is(.ux-portfolio, .ux-index-about, .ux-other-works) {
   display: block;
   max-width: none;
 }
@@ -248,27 +248,16 @@
   color: var(--ux-muted);
 }
 
-.ux-index-page :is(.other-works-section-title, .column-title) {
-  color: var(--ux-ink);
-  font-size: clamp(1.25rem, 2vw, 1.625rem);
+.ux-other-masonry {
+  --other-work-gap: clamp(12px, 2vw, 24px);
+  columns: 155px 4;
+  column-gap: var(--other-work-gap);
 }
 
-.ux-index-page :is(.other-works-section-desc, .column-desc) {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  color: var(--ux-muted);
-  font-size: 0.9375rem;
-}
-
-.ux-index-page .other-works-row {
-  gap: var(--ux-column-gap);
-  margin-top: 12px;
-}
-
-.ux-index-page .ux-other-card {
-  flex: 0 0 min(400px, 86%);
-  min-width: 0;
+.ux-other-card {
+  break-inside: avoid;
+  margin-bottom: var(--other-work-gap);
+  border: var(--ux-rule);
 }
 
 .ux-other-card a {
@@ -278,42 +267,37 @@
 .ux-other-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
+  height: auto;
+  aspect-ratio: auto 4 / 3;
   background: #eeede8;
 }
 
-.ux-other-card h3 {
-  margin-top: 12px;
-  font-size: 1.125rem;
+.ux-other-card-copy {
+  padding: clamp(10px, 1.4vw, 16px);
+  overflow-wrap: anywhere;
 }
 
-.ux-other-card > p:last-child {
+.ux-other-card h2 {
+  font-size: clamp(0.9375rem, 1.5vw, 1.125rem);
+}
+
+.ux-other-card-copy > p:last-child {
   margin-top: 4px;
-  font-size: 0.9375rem;
+  color: var(--ux-muted);
+  font-size: 0.875rem;
 }
 
-.ux-index-page :is(.other-works-row, .ux-other-card a):focus-visible {
-  outline: 2px solid var(--ux-ink);
+.ux-index-page .ux-other-card a:hover {
+  text-decoration: none;
+}
+
+.ux-other-card a:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+
+.ux-index-page .ux-other-card a:focus-visible {
   outline-offset: -2px;
-}
-
-.ux-index-page main.other-works-columns {
-  flex-wrap: nowrap;
-  height: auto;
-  padding-block: 32px clamp(56px, 6vw, 88px);
-}
-
-.ux-index-page .other-works-columns .column-title {
-  background: var(--ux-paper);
-}
-
-.ux-index-page .column-content {
-  margin-top: 20px;
-}
-
-.ux-index-page .column-content .ux-other-card {
-  flex: none;
 }
 
 .index-contact-footer.ux-footer {

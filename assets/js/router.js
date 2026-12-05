@@ -1,13 +1,10 @@
 ﻿const main = document.querySelector("main");
-const pageBody = document.body;
 
 const portfolioBut = document.getElementById("portfolio");
 const otherWorksBut = document.getElementById("other-works");
 const aboutBut = document.getElementById("about");
 let projectsPromise = null;
 let tinyThingsPromise = null;
-let otherWorksLayout = "rows";
-let otherWorksCleanup = null;
 let tinyWidget = null;
 
 function loadProjects() {
@@ -53,22 +50,18 @@ function setActiveSection(section) {
         link.removeAttribute("aria-current");
     }
     if (section === "portfolio") {
-        cleanupOtherWorksLayout();
         renderPortfolio();
         setTinyWidgetVisibility(false);
         portfolioBut.setAttribute("aria-current", "page");
         main.className = "ux-main ux-portfolio";
-        pageBody.classList.remove("other-works-rows");
         scrollToTop();
         return;
     }
     if (section === "about") {
-        cleanupOtherWorksLayout();
         renderAbout();
         setTinyWidgetVisibility(false);
         aboutBut.setAttribute("aria-current", "page");
         main.className = "ux-main ux-index-about";
-        pageBody.classList.remove("other-works-rows");
         scrollToTop();
         return;
     }
@@ -151,17 +144,29 @@ function renderPortfolio() {
 }
 
 function renderOtherWorks() {
-    cleanupOtherWorksLayout();
-    if (otherWorksLayout === "columns" && typeof window.applyOtherWorksColumns === "function") {
-        otherWorksCleanup = window.applyOtherWorksColumns({
-            main,
-            pageBody,
-            loadProjects,
-            renderProjectCard
-        });
-        return;
-    }
-    otherWorksCleanup = applyOtherWorksRows();
+    const projectIds = [
+        "bk-trees", "Kiwi", "popcorn-rain", "hi", "zeroth",
+        "QC-webpage", "data-collector", "ballance", "light-of-connection", "oops",
+        "moons-on-sale", "a-plate", "GBG-car", "life-of-a-drink", "whispers"
+    ];
+
+    main.className = "ux-main ux-other-works";
+    main.innerHTML = `
+        <section class="ux-section" aria-labelledby="other-works-title">
+            <h1 id="other-works-title" class="ux-visually-hidden">Other Works</h1>
+            <div class="ux-other-masonry"></div>
+        </section>
+    `;
+
+    const gallery = main.querySelector(".ux-other-masonry");
+    loadProjects().then(projects => {
+        const projectMap = new Map(projects.map(project => [project.id, project]));
+        gallery.innerHTML = projectIds
+            .map(id => projectMap.get(id))
+            .filter(Boolean)
+            .map(renderProjectCard)
+            .join("");
+    });
 }
 
 function renderProjectCard(project) {
@@ -173,10 +178,12 @@ function renderProjectCard(project) {
         <article id="${project.id}" class="ux-other-card">
             <a href="project-detail.html?id=${project.id}">
                 <img alt="" src="${image}" loading="lazy">
-                <h3>${title}</h3>
+                <div class="ux-other-card-copy">
+                    <h2>${title}</h2>
+                    <p class="ux-card-meta">${date}</p>
+                    <p>${description}</p>
+                </div>
             </a>
-            <p class="ux-card-meta">${date}</p>
-            <p>${description}</p>
         </article>
     `;
 }
@@ -196,168 +203,6 @@ function renderAbout() {
 
 function scrollToTop() {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-}
-
-function cleanupOtherWorksLayout() {
-    if (typeof otherWorksCleanup === "function") {
-        otherWorksCleanup();
-    }
-    otherWorksCleanup = null;
-}
-
-function getCurrentSection() {
-    return window.location.hash.replace("#", "") || "portfolio";
-}
-
-function setOtherWorksLayout(layout) {
-    const normalized = layout === "four-columns" ? "columns" : layout;
-    if (normalized !== "rows" && normalized !== "columns") {
-        console.warn(`Unknown other works layout: ${layout}`);
-        return;
-    }
-    otherWorksLayout = normalized;
-    if (getCurrentSection() === "other-works") {
-        renderOtherWorks();
-    }
-}
-
-window.setOtherWorksLayout = setOtherWorksLayout;
-
-function applyOtherWorksRows() {
-    const rowOrder = [
-        {
-            key: "interaction",
-            title: "Interaction Logic",
-            description: "systems that interpret input and decide how to respond",
-            ids: ["bk-trees", "Kiwi", "popcorn-rain", "hi", "zeroth"]
-        },
-        {
-            key: "data",
-            title: "Data Mediation",
-            description: "structuring, visualizing, and shaping information for use",
-            ids: ["QC-webpage", "data-collector"]
-        },
-        {
-            key: "physical",
-            title: "Physical Interaction",
-            description: "embodied sensing, feedback, and physical constraints",
-            ids: ["ballance", "light-of-connection", "oops"]
-        },
-        {
-            key: "material",
-            title: "Material Experiments",
-            description: "material, form, and fabrication as design constraints",
-            ids: ["moons-on-sale", "a-plate", "GBG-car", "life-of-a-drink", "whispers"]
-        }
-    ];
-
-    main.className = "ux-main other-works-rows";
-    pageBody.classList.add("other-works-rows");
-    main.innerHTML = rowOrder
-        .map(row => `
-            <section class="ux-section other-works-section">
-                <h2 class="other-works-section-title">${row.title}</h2>
-                <p class="other-works-section-desc">${row.description}</p>
-                <div class="other-works-row" data-row="${row.key}" tabindex="0" role="region" aria-label="${row.title} projects"></div>
-            </section>
-        `)
-        .join("");
-
-    const rowElements = Array.from(main.querySelectorAll(".other-works-row"));
-    const rowCleanup = bindRowScrollHandlers(rowElements);
-
-    loadProjects().then(projects => {
-        const projectMap = new Map(projects.map(project => [project.id, project]));
-        rowOrder.forEach(row => {
-            const container = main.querySelector(`[data-row="${row.key}"]`);
-            if (!container) {
-                return;
-            }
-            const cardsHtml = row.ids
-                .map(id => projectMap.get(id))
-                .filter(Boolean)
-                .map(project => renderProjectCard(project))
-                .join("");
-            container.innerHTML = cardsHtml;
-        });
-    });
-
-    return () => {
-        main.classList.remove("other-works-rows");
-        pageBody.classList.remove("other-works-rows");
-        rowCleanup();
-    };
-}
-
-function adjustRowCardWidths(container) {
-    const cards = container.querySelectorAll(".project");
-    cards.forEach(card => {
-        const title = card.querySelector(".title");
-        if (!title) {
-            return;
-        }
-        const textNodes = title.querySelectorAll("h1, p");
-        let maxTextWidth = 0;
-        textNodes.forEach(node => {
-            maxTextWidth = Math.max(maxTextWidth, measureTextWidth(node));
-        });
-        const styles = window.getComputedStyle(title);
-        const paddingLeft = parseFloat(styles.paddingLeft) || 0;
-        const paddingRight = parseFloat(styles.paddingRight) || 0;
-        const minWidth = Math.ceil(maxTextWidth + paddingLeft + paddingRight);
-        if (minWidth > 0) {
-            card.style.minWidth = `${minWidth}px`;
-            card.style.width = `${minWidth}px`;
-        }
-    });
-}
-
-function bindRowScrollHandlers(rows) {
-    const handlers = rows.map(row => {
-        const onWheel = (event) => {
-            if (row.scrollWidth <= row.clientWidth + 1) {
-                return;
-            }
-            const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-            if (delta === 0) {
-                return;
-            }
-            row.scrollLeft += delta;
-            event.preventDefault();
-        };
-        row.addEventListener("wheel", onWheel, { passive: false });
-        return () => row.removeEventListener("wheel", onWheel);
-    });
-
-    return () => {
-        handlers.forEach(cleanup => cleanup());
-    };
-}
-
-let measureSpan = null;
-
-function ensureMeasureSpan() {
-    if (measureSpan) {
-        return measureSpan;
-    }
-    measureSpan = document.createElement("span");
-    measureSpan.style.position = "absolute";
-    measureSpan.style.left = "-10000px";
-    measureSpan.style.top = "-10000px";
-    measureSpan.style.whiteSpace = "nowrap";
-    measureSpan.style.visibility = "hidden";
-    document.body.appendChild(measureSpan);
-    return measureSpan;
-}
-
-function measureTextWidth(node) {
-    const span = ensureMeasureSpan();
-    const computed = window.getComputedStyle(node);
-    span.style.font = computed.font;
-    span.style.letterSpacing = computed.letterSpacing;
-    span.style.textTransform = computed.textTransform;
-    span.textContent = node.textContent || "";
-    return span.getBoundingClientRect().width;
 }
 
 function ensureTinyWidget() {
