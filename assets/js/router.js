@@ -92,7 +92,7 @@ function renderPortfolio() {
                 <div class="ux-media"><img alt="Waybox website and connected app interfaces" src="PortfolioPics/waybox-cover.png" loading="eager" width="1583" height="994"></div>
                 <div class="ux-card-copy">
                     <h3><a class="ux-project-link" href="waybox.html">Waybox</a></h3>
-                    <p class="ux-card-meta project-meta"><span><time datetime="2026">2026</time></span> <span class="project-tag">Website live</span> <span class="project-tag">App in development</span></p>
+                    <p class="ux-card-meta project-meta"><span><time datetime="2026">2026</time></span> <span class="project-tag">App in development</span></p>
                     <p class="ux-card-description">I led the design of the Waybox companion app and delivered the first complete set of app flows, screens, and a Figma UI kit. I also helped design the product website.</p>
                 </div>
             </article>

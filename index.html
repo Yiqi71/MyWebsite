@@ -5,6 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yiqi Chen</title>
+    <link rel="canonical" href="https://www.yiqichen.art/">
+    <script>
+        // Normalize the legacy homepage pathname without a reload or a new history entry.
+        (() => {
+            const url = new URL(location.href);
+            if (!/^https?:$/.test(url.protocol) || !url.pathname.endsWith("/index.html")) return;
+            url.pathname = url.pathname.slice(0, -"index.html".length);
+            history.replaceState(history.state, "", url.href);
+        })();
+    </script>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/site.css">
     <link rel="stylesheet" href="assets/css/ux-theme.css">
@@ -25,7 +35,7 @@
 
 <body class="ux-index-page">
     <header class="ux-header index-header">
-        <a class="ux-name" href="index.html#portfolio" aria-label="Yiqi Chen, portfolio">Yiqi Chen</a>
+        <a class="ux-name" href="./#portfolio" aria-label="Yiqi Chen, portfolio">Yiqi Chen</a>
         <nav id="tags" aria-label="Main navigation">
             <a id="nav-portfolio" href="#portfolio">Portfolio</a>
             <a id="nav-other-works" href="#other-works">Other Works</a>

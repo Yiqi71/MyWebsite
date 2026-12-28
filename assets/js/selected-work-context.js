@@ -5,16 +5,16 @@
   if (!link) return;
 
   const lists = new Map([
-    ["ai-product-design", "index.html#selected"],
-    ["ux-engineering", "index.html#dunes"],
-    ["ux-engineering-all-works", "index.html#other-works"],
-    ["other-works", "index.html#other-works"]
+    ["ai-product-design", "./#selected"],
+    ["ux-engineering", "./#dunes"],
+    ["ux-engineering-all-works", "./#other-works"],
+    ["other-works", "./#other-works"]
   ]);
   const source = new URLSearchParams(location.search).get("from");
   if (lists.has(source)) link.href = lists.get(source);
   const fallback = link.href;
-  const home = new URL("index.html", location.href);
-  const directory = new URL(".", home);
+  const home = new URL("./", location.href);
+  const legacyHome = new URL("index.html", home);
 
   function previousList() {
     const nav = window.navigation;
@@ -24,11 +24,19 @@
     if (!entry?.url) return null;
     const url = new URL(entry.url);
     return url.origin === home.origin &&
-      [home.pathname, directory.pathname].includes(url.pathname) ? entry : null;
+      [home.pathname, legacyHome.pathname].includes(url.pathname) ? entry : null;
   }
 
   function updateLink() {
-    link.href = previousList()?.url || fallback;
+    const previous = previousList();
+    if (!previous) {
+      link.href = fallback;
+      return;
+    }
+    const url = new URL(previous.url);
+    // Preserve the list anchor and query even for an old bookmarked pathname.
+    if (url.pathname === legacyHome.pathname) url.pathname = home.pathname;
+    link.href = url.href;
   }
 
   updateLink();
