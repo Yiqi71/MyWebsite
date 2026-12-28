@@ -37,7 +37,7 @@
   width: var(--ux-frame);
   margin-inline: auto;
   padding-inline: var(--ux-rail-inset);
-  border-inline: var(--ux-rule);
+  border-inline: 1px solid transparent;
 }
 
 .ux-header,
@@ -51,7 +51,7 @@
 }
 
 .ux-header {
-  border-bottom: var(--ux-rule);
+  border-bottom: 1px solid transparent;
 }
 
 .ux-name {
@@ -132,30 +132,48 @@
   line-height: 1.4;
 }
 
+.ux-card,
+.ux-other-card {
+  background: #fff;
+  border-radius: 18px;
+  transition: box-shadow 220ms ease;
+}
+
+@media (hover: hover) {
+  :is(.ux-card, .ux-other-card):hover {
+    box-shadow: 0 14px 38px rgb(31 34 29 / 12%), 0 3px 8px rgb(31 34 29 / 4%);
+  }
+}
+
 .ux-card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  align-items: start;
-  gap: 20px var(--ux-column-gap);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px var(--ux-column-gap);
+  padding: clamp(20px, 4.5vw, 64px);
+  border-radius: clamp(20px, 2.2vw, 28px);
+}
+
+@media (min-width: 761px) {
+  .ux-card:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
+  .ux-card:nth-of-type(even) .ux-media {
+    grid-area: 1 / 2;
+  }
 }
 
 .ux-card + .ux-card {
-  margin-top: 32px;
-  padding-top: 32px;
-  border-top: var(--ux-rule);
+  margin-top: clamp(24px, 3.5vw, 44px);
 }
 
 .ux-media img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.ux-card h3 {
-  font-size: clamp(1.5625rem, 2.1vw, 1.875rem);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  border-radius: 12px;
 }
 
 .ux-project-link::after {
@@ -164,22 +182,17 @@
   content: "";
 }
 
-.ux-card + .ux-card .ux-project-link::after {
-  top: 32px;
-}
-
-:is(.ux-engineering-page, .ux-portfolio) .ux-project-link:focus-visible {
-  outline: none;
-}
-
-.ux-project-link:focus-visible::after {
+.ux-card:has(.ux-project-link:focus-visible) {
   outline: 2px solid var(--ux-ink);
   outline-offset: 4px;
 }
 
-.ux-card:has(.ux-project-link:hover) h3 {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+.ux-index-page .ux-card .ux-project-link:focus-visible {
+  outline: none;
+}
+
+.ux-index-page .ux-card .ux-project-link:hover {
+  text-decoration: none;
 }
 
 .ux-card-meta {
@@ -228,17 +241,12 @@
   border-top: 0;
 }
 
-.ux-index-page main :is(h2, h3, p) {
+.ux-index-page main :is(.ux-section-tag, p) {
   font-family: inherit;
 }
 
 .ux-index-page main p {
   letter-spacing: normal;
-}
-
-.ux-index-about h1 {
-  font: 500 clamp(1.625rem, 2.5vw, 2.25rem)/1.25 var(--ux-font);
-  letter-spacing: -0.025em;
 }
 
 .ux-index-about .ux-about > div > p {
@@ -257,11 +265,12 @@
 .ux-other-card {
   break-inside: avoid;
   margin-bottom: var(--other-work-gap);
-  border: var(--ux-rule);
+  overflow: hidden;
 }
 
 .ux-other-card a {
   display: block;
+  border-radius: inherit;
 }
 
 .ux-other-card img {
@@ -277,10 +286,6 @@
   overflow-wrap: anywhere;
 }
 
-.ux-other-card h2 {
-  font-size: clamp(0.9375rem, 1.5vw, 1.125rem);
-}
-
 .ux-other-card-copy > p:last-child {
   margin-top: 4px;
   color: var(--ux-muted);
@@ -289,11 +294,6 @@
 
 .ux-index-page .ux-other-card a:hover {
   text-decoration: none;
-}
-
-.ux-other-card a:hover h2 {
-  text-decoration: underline;
-  text-underline-offset: 0.23em;
 }
 
 .ux-index-page .ux-other-card a:focus-visible {
@@ -305,8 +305,16 @@
   padding-block: clamp(24px, 3.35vw, 48px);
 }
 
-.index-contact-footer.ux-footer :is(.footer-top .left, .footer-bottom) {
+.index-contact-footer.ux-footer .footer-top .left {
   display: none;
+}
+
+.index-contact-footer .footer-bottom {
+  display: block;
+  margin-top: 24px;
+  color: var(--ux-muted);
+  font: 400 0.8125rem/1.4 var(--ux-font);
+  text-align: left;
 }
 
 .index-contact-footer.ux-footer .footer-top .right {
@@ -339,9 +347,18 @@
   color: var(--ux-ink);
 }
 
-.ux-portfolio h1 {
-  font: 400 clamp(2.375rem, 4.45vw, 4rem)/1.08 var(--ux-font);
-  letter-spacing: -0.035em;
+.ux-portfolio .ux-lede {
+  margin-top: 12px;
+}
+
+@media (min-width: 761px) {
+  .ux-portfolio .ux-lede {
+    max-width: 570px;
+  }
+}
+
+.ux-portfolio #dunes {
+  scroll-margin-top: 20px;
 }
 
 .ux-portfolio .ux-card-description {
@@ -426,7 +443,7 @@
 }
 
 .ux-footer {
-  border-top: var(--ux-rule);
+  border-top: 1px solid transparent;
   color: var(--ux-muted);
 }
 

@@ -1,8 +1,8 @@
 ﻿const main = document.querySelector("main");
 
-const portfolioBut = document.getElementById("portfolio");
-const otherWorksBut = document.getElementById("other-works");
-const aboutBut = document.getElementById("about");
+const portfolioBut = document.getElementById("nav-portfolio");
+const otherWorksBut = document.getElementById("nav-other-works");
+const aboutBut = document.getElementById("nav-about");
 let projectsPromise = null;
 let tinyThingsPromise = null;
 let tinyWidget = null;
@@ -36,25 +36,24 @@ function loadTinyThings() {
     return tinyThingsPromise;
 }
 
-function renderByHash() {
-    const section = window.location.hash.replace("#", "");
-    if (!section) {
-        window.location.hash = "portfolio";
-        return;
-    }
-    setActiveSection(section);
+function renderByHash({ restoreScroll = false } = {}) {
+    const section = window.location.hash.slice(1) || "portfolio";
+    setActiveSection(section, { restoreScroll });
 }
 
-function setActiveSection(section) {
+function setActiveSection(section, { restoreScroll = false } = {}) {
     for (const link of [portfolioBut, otherWorksBut, aboutBut]) {
         link.removeAttribute("aria-current");
     }
-    if (section === "portfolio") {
+    if (["portfolio", "selected", "dunes"].includes(section)) {
         renderPortfolio();
         setTinyWidgetVisibility(false);
         portfolioBut.setAttribute("aria-current", "page");
         main.className = "ux-main ux-portfolio";
-        scrollToTop();
+        if (!restoreScroll) {
+            if (section === "portfolio") scrollToTop();
+            else document.getElementById(section).scrollIntoView({ block: "start" });
+        }
         return;
     }
     if (section === "about") {
@@ -62,36 +61,54 @@ function setActiveSection(section) {
         setTinyWidgetVisibility(false);
         aboutBut.setAttribute("aria-current", "page");
         main.className = "ux-main ux-index-about";
-        scrollToTop();
+        if (!restoreScroll) scrollToTop();
         return;
     }
     renderOtherWorks();
     setTinyWidgetVisibility(true);
     otherWorksBut.setAttribute("aria-current", "page");
-    scrollToTop();
+    if (!restoreScroll) scrollToTop();
 }
 
-window.addEventListener("hashchange", renderByHash);
-renderByHash();
+// Preserve native hash navigation between the main sections. On a full-page
+// history traversal, let the browser restore the list’s original scroll.
+window.addEventListener("hashchange", () => renderByHash());
+renderByHash({ restoreScroll: performance.getEntriesByType("navigation")[0]?.type === "back_forward" });
 
 function renderPortfolio() {
     main.innerHTML = `
-        <header class="ux-hero"><h1>Hello, I’m Yiqi.</h1></header>
-        <section class="ux-section" aria-labelledby="portfolio-work-title">
+        <header class="ux-hero">
+            <div>
+                <h1>Hello, I’m Yiqi.</h1>
+                <p class="ux-lede">I’m a product designer studying Information Science at Cornell, with experience in design engineering and full-stack development. I design and build interactive, AI-enabled products.</p>
+            </div>
+            <div class="ux-actions">
+                <a class="ux-text-link" href="https://github.com/Yiqi71" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+        </header>
+        <section id="selected" class="ux-section" aria-labelledby="portfolio-work-title">
             <h2 id="portfolio-work-title" class="ux-section-tag">Selected Work</h2>
             <article class="ux-card">
                 <div class="ux-media"><img alt="Waybox website and connected app interfaces" src="PortfolioPics/waybox-cover.png" loading="eager" width="1583" height="994"></div>
                 <div class="ux-card-copy">
                     <h3><a class="ux-project-link" href="waybox.html">Waybox</a></h3>
-                    <p class="ux-card-meta"><time datetime="2026">2026</time> · ongoing · Website live · App in design</p>
-                    <p class="ux-card-description">Leading UX across the live website and a connected-device app in design. My work covers the website UX and part of its UI, plus the app’s flows and interfaces.</p>
+                    <p class="ux-card-meta project-meta"><span><time datetime="2026">2026</time></span> <span class="project-tag">Website live</span> <span class="project-tag">App in development</span></p>
+                    <p class="ux-card-description">I led the design of the Waybox companion app and delivered the first complete set of app flows, screens, and a Figma UI kit. I also helped design the product website.</p>
                 </div>
             </article>
             <article class="ux-card">
+                <div class="ux-media"><img src="eCornell%20AI%20Reporting%20Assistant/dashboard-overview.png" alt="eCornell dashboard with organization-wide metrics and contracts that need attention" width="2940" height="1670" loading="lazy"></div>
+                <div class="ux-card-copy">
+                    <h3><a class="ux-project-link" href="ecornell-reporting-assistant.html">eCornell AI Reporting Assistant</a></h3>
+                    <p class="ux-card-meta project-meta"><span>Sep–Dec 2026</span> <span class="project-tag">Sponsored team prototype</span> <span class="project-tag">UX design and Vue development</span></p>
+                    <p class="ux-card-description">I designed how administrators create and verify reports using templates or AI chat, then built a Vue dashboard for tracking learner progress across enterprise contracts.</p>
+                </div>
+            </article>
+            <article class="ux-card" id="dunes">
                 <div class="ux-media"><img alt="Dunes Dictionary interactive concept map and open entry" src="DunesDictionary/cover.png" loading="lazy" width="2940" height="1846"></div>
                 <div class="ux-card-copy">
                     <h3><a class="ux-project-link" href="dunes-dictionary.html">Dunes Dictionary</a></h3>
-                    <p class="ux-card-meta"><time datetime="2025-08">Aug</time>–<time datetime="2025-10">Oct 2025</time> · Launched website · Full-stack development</p>
+                    <p class="ux-card-meta project-meta"><span><time datetime="2025-08">Aug</time>–<time datetime="2025-10">Oct 2025</time></span> <span class="project-tag">Launched website</span> <span class="project-tag">Full-stack development</span></p>
                     <p class="ux-card-description">An interactive dictionary and connected concept map. I contributed to the UI/UX and independently built the public website and admin tools for analytics and Excel-based content updates as part of a six-person team.</p>
                     <div class="ux-card-links">
                         <a class="ux-resource-link" href="https://dunes-dictionary.com/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
@@ -100,43 +117,11 @@ function renderPortfolio() {
                 </div>
             </article>
             <article class="ux-card">
-                <div class="ux-media"><div class="ux-placeholder" aria-hidden="true">VR</div></div>
-                <div class="ux-card-copy">
-                    <h3><a class="ux-project-link" href="ai-interviewer-vr.html">AI interviewer in VR</a></h3>
-                    <p class="ux-card-meta">Ongoing · Research in progress</p>
-                    <p class="ux-card-description">A mixed-methods study with 58 participants examining how people respond to an AI interviewer in VR during emotionally sensitive life-story interviews.</p>
-                </div>
-            </article>
-            <article class="ux-card">
                 <div class="ux-media"><img alt="Two people viewing the Behind the Ad Slot website on a monitor" src="PortfolioPics/behind-ad-slot-cover.png" loading="lazy" width="1962" height="1220"></div>
                 <div class="ux-card-copy">
                     <h3><a class="ux-project-link" href="portfolio-detail.html?id=portfolio-4">Behind the Ad Slot</a></h3>
-                    <p class="ux-card-meta"><time datetime="2025-11">Nov</time>–<time datetime="2025-12">Dec 2025</time> · AI-powered website</p>
+                    <p class="ux-card-meta project-meta"><span><time datetime="2025-11">Nov</time>–<time datetime="2025-12">Dec 2025</time></span> <span class="project-tag">AI-powered website</span></p>
                     <p class="ux-card-description">A website that uses an AI API to identify the styles of an outfit and its surroundings, then recommends real products. An informal evaluation explored how recommendation metrics might affect purchase interest.</p>
-                </div>
-            </article>
-            <article class="ux-card">
-                <div class="ux-media"><img alt="People playing the Legends at NYU collaborative board game" src="PortfolioPics/3-1.png" loading="lazy" width="2883" height="1623"></div>
-                <div class="ux-card-copy">
-                    <h3><a class="ux-project-link" href="portfolio-detail.html?id=portfolio-3">Legends at NYU</a></h3>
-                    <p class="ux-card-meta"><time datetime="2024-10">Oct 2024</time>–<time datetime="2025-01">Jan 2025</time> · Board game</p>
-                    <p class="ux-card-description">A collaborative board game designed to make early participation safer and more predictable for international students.</p>
-                </div>
-            </article>
-            <article class="ux-card">
-                <div class="ux-media"><img alt="UnderCurrent reflection app shown on two mobile phones" src="PortfolioPics/2-1.png" loading="lazy" width="2880" height="1620"></div>
-                <div class="ux-card-copy">
-                    <h3><a class="ux-project-link" href="portfolio-detail.html?id=portfolio-2">UnderCurrent</a></h3>
-                    <p class="ux-card-meta"><time datetime="2025-09">Sep</time>–<time datetime="2025-12">Dec 2025</time> · UI/UX design</p>
-                    <p class="ux-card-description">A reflection app that helps fans examine the systems shaping emotional risk without placing blame on individuals.</p>
-                </div>
-            </article>
-            <article class="ux-card">
-                <div class="ux-media"><img alt="Chirp low-friction safety device for older adults" src="PortfolioPics/1-1.png" loading="lazy" width="2880" height="1620"></div>
-                <div class="ux-card-copy">
-                    <h3><a class="ux-project-link" href="portfolio-detail.html?id=portfolio-1">Chirp</a></h3>
-                    <p class="ux-card-meta"><time datetime="2025-02">Feb</time>–<time datetime="2025-10">Oct 2025</time> · Service design</p>
-                    <p class="ux-card-description">A low-burden communication system connecting older adults, community services, and county responders through actionable safety signals.</p>
                 </div>
             </article>
         </section>
@@ -144,9 +129,64 @@ function renderPortfolio() {
 }
 
 function renderOtherWorks() {
+    const additionalWorks = [
+        {
+            id: "hi",
+            title: "Hi~",
+            date: "Apr 2025",
+            tagLabel: "Three.js",
+            description: "A responsive 3D character I designed and built for the web in 24 hours.",
+            image: "ProjectPics/hi_1.png",
+            href: "hi.html?from=other-works"
+        },
+        {
+            id: "QC-webpage",
+            title: "The Quantum Atlas",
+            date: "Feb 2025",
+            tagLabel: "Front-end development",
+            description: "I built the front end, responsive layouts, and interactions for this science visualization site.",
+            image: "ProjectPics/QC-webpage_1.jpg",
+            href: "quantum-atlas.html?from=other-works"
+        },
+        {
+            id: "ai-interviewer-vr",
+            title: "AI interviewer in VR",
+            date: "Ongoing",
+            tagLabel: "Mixed-methods research",
+            description: "A study with 58 participants comparing AI-led and human-led sensitive interviews in VR.",
+            href: "ai-interviewer-vr.html?from=other-works"
+        },
+        {
+            id: "portfolio-3",
+            title: "Legends at NYU",
+            date: "Oct 2024–Dec 2025",
+            tagLabel: "Board game",
+            description: "A collaborative board game that helps international students get involved at NYU.",
+            image: "PortfolioPics/3-1.png",
+            href: "portfolio-detail.html?id=portfolio-3&amp;from=other-works"
+        },
+        {
+            id: "portfolio-2",
+            title: "UnderCurrent",
+            date: "Sep–Dec 2025",
+            tagLabel: "UI/UX design",
+            description: "A reflection app that helps fans explore what shapes emotional risk.",
+            image: "PortfolioPics/2-1.png",
+            href: "portfolio-detail.html?id=portfolio-2&amp;from=other-works"
+        },
+        {
+            id: "portfolio-1",
+            title: "Chirp",
+            date: "Feb–Oct 2025",
+            tagLabel: "Service design",
+            description: "A communication system that connects older adults with community services and county responders.",
+            image: "PortfolioPics/1-1.png",
+            href: "portfolio-detail.html?id=portfolio-1&amp;from=other-works"
+        }
+    ];
     const projectIds = [
-        "bk-trees", "Kiwi", "popcorn-rain", "hi", "zeroth",
-        "QC-webpage", "data-collector", "ballance", "light-of-connection", "oops",
+        "bk-trees", "Kiwi", "popcorn-rain", "zeroth",
+        "data-collector", "ballance", "light-of-connection", "oops",
         "moons-on-sale", "a-plate", "GBG-car", "life-of-a-drink", "whispers"
     ];
 
@@ -154,18 +194,18 @@ function renderOtherWorks() {
     main.innerHTML = `
         <section class="ux-section" aria-labelledby="other-works-title">
             <h1 id="other-works-title" class="ux-visually-hidden">Other Works</h1>
-            <div class="ux-other-masonry"></div>
+            <div class="ux-other-masonry">${additionalWorks.map(renderProjectCard).join("")}</div>
         </section>
     `;
 
     const gallery = main.querySelector(".ux-other-masonry");
     loadProjects().then(projects => {
         const projectMap = new Map(projects.map(project => [project.id, project]));
-        gallery.innerHTML = projectIds
+        gallery.insertAdjacentHTML("beforeend", projectIds
             .map(id => projectMap.get(id))
             .filter(Boolean)
             .map(renderProjectCard)
-            .join("");
+            .join(""));
     });
 }
 
@@ -173,14 +213,15 @@ function renderProjectCard(project) {
     const title = project.title || "";
     const description = project.description || "";
     const date = project.date || "";
-    const image = project.image || "";
+    const href = project.href || `project-detail.html?id=${project.id}&amp;from=other-works`;
+    const image = project.image ? `<img alt="" src="${project.image}" loading="lazy">` : "";
     return `
         <article id="${project.id}" class="ux-other-card">
-            <a href="project-detail.html?id=${project.id}">
-                <img alt="" src="${image}" loading="lazy">
+            <a href="${href}">
+                ${image}
                 <div class="ux-other-card-copy">
                     <h2>${title}</h2>
-                    <p class="ux-card-meta">${date}</p>
+                    <p class="ux-card-meta project-meta"><span>${date}</span>${project.tagLabel ? ` <span class="project-tag">${project.tagLabel}</span>` : ""}</p>
                     <p>${description}</p>
                 </div>
             </a>

@@ -1,0 +1,44 @@
+/* Shared display type. Navigation, section labels and metadata keep the UI font. */
+:root {
+  --heading-font: Georgia, "Times New Roman", serif;
+  --heading-page: clamp(2.25rem, 3.65vw, 3.125rem);
+  --heading-section: clamp(1.875rem, 3vw, 2.5rem);
+  --heading-subsection: clamp(1.375rem, 2vw, 1.625rem);
+}
+
+body :is(h1, h2, h3):not(:where(menu *, .ux-section-tag, .footer-title, .ux-visually-hidden)) {
+  font-family: var(--heading-font);
+  font-weight: 400;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+body h1:where(:not(menu *, .footer-title, .ux-visually-hidden)),
+.ux-card h3 {
+  font-size: var(--heading-page);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+
+body h2:where(:not(.ux-section-tag, .tiny-widget-title)),
+.ux-index-about h1 {
+  font-size: var(--heading-section);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+body h3:where(:not(.ux-card *)),
+body .tiny-widget-title {
+  font-size: var(--heading-subsection);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.ux-other-card h2 {
+  font-size: clamp(1.1875rem, 1.65vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.ux-card h3 { font-size: clamp(1.875rem, 3.3vw, 3.125rem); }
+.ux-index-about h1 { line-height: 1.22; }

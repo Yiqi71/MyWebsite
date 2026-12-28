@@ -1,7 +1,8 @@
 [
   {
     "id": "portfolio-1",
-    "title": "Portfolio Project 1",
+    "title": "Chirp",
+    "description": "A service that connects older adults with local services and emergency responders.",
     "cover": "PortfolioPics/1-1.png",
     "images": [
       "PortfolioPics/1-1.png",
@@ -15,6 +16,7 @@
   {
     "id": "portfolio-2",
     "title": "UnderCurrent",
+    "description": "A reflection app that helps fans explore what shapes emotional risk.",
     "cover": "PortfolioPics/2-1.png",
     "images": [
       "PortfolioPics/2-1.png",
@@ -27,7 +29,8 @@
   },
   {
     "id": "portfolio-3",
-    "title": "Legend at NYU",
+    "title": "Legends at NYU",
+    "description": "A collaborative board game that helps international students get involved at NYU.",
     "cover": "PortfolioPics/3-1.png",
     "images": [
       "PortfolioPics/3-1.png",
@@ -40,6 +43,7 @@
   {
     "id": "portfolio-4",
     "title": "Behind the Ad Slot",
+    "description": "An AI-powered website that recommends products based on the style of an outfit and its surroundings.",
     "cover": "PortfolioPics/behind-ad-slot-cover.png",
     "images": [
       "BehindAd/0.png",

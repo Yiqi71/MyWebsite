@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Yiqi Chen’s product design for Waybox, the companion app for Miles, including device pairing, vlog creation, and a reusable Figma UI kit.">
+  <meta name="description" content="Yiqi Chen’s product design for Waybox, the companion app for Miles, covering device setup, connected skills, and AI vlog creation.">
   <title>Waybox — Yiqi Chen</title>
   <link rel="stylesheet" href="assets/css/reset.css">
   <link rel="stylesheet" href="assets/css/site.css">
@@ -14,201 +14,200 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/headings.css">
+  <link rel="stylesheet" href="assets/css/project-transition.css">
+  <script src="assets/js/project-transition.js"></script>
 </head>
 <body class="dunes-page waybox-page ux-detail-page">
   <a class="skip-link" href="#case-main">Skip to case study</a>
   <header class="dunes-nav"><a href="index.html#portfolio" data-selected-work-back>← Back</a></header>
   <main id="case-main">
-    <section class="dunes-hero waybox-row" aria-labelledby="waybox-title">
-      <div>
-        <p class="dunes-kicker">Mobile app design · Dunes Creative · Jul–Dec 2026</p>
-        <h1 id="waybox-title">Waybox</h1>
-        <p class="dunes-intro">Miles is an AI-enabled device that captures moments on the road. Its companion app, Waybox, lets drivers revisit trips and turn clips into vlogs.</p>
-      </div>
-      <div class="waybox-hero-screens">
-        <a href="Waybox/home-dark.jpg" target="_blank" rel="noopener" title="Open full-size image">
-          <img src="Waybox/home-dark.jpg" alt="Waybox Home showing the Miles device and its controls" width="440" height="1559" fetchpriority="high">
-        </a>
-        <a href="Waybox/memory-home.jpg" target="_blank" rel="noopener" title="Open full-size image">
-          <img src="Waybox/memory-home.jpg" alt="Memory showing a recent driving vlog and ways to browse past drives" width="440" height="880">
-        </a>
-      </div>
-      <div class="dunes-facts waybox-facts">
-        <div>
-          <strong>My role</strong>
-          <p>UI/UX Design Lead. I led app design and client reviews, worked with engineers on handoff, and helped design the product website.</p>
-          <p><a class="waybox-website-link" href="https://waybox.ai/" target="_blank" rel="noopener noreferrer">View product website ↗</a></p>
+    <section class="wb-hero project-hero" aria-labelledby="waybox-title">
+      <div class="hero-copy">
+        <h1 id="waybox-title">Waybox <span>Companion app for Miles</span></h1>
+        <div class="wb-intro">
+          <p>Waybox connects drivers with Miles, an in-car AI assistant.</p>
+          <p>I delivered the first complete mobile app design and UI kit.</p>
         </div>
+        <dl class="wb-meta">
+          <div><dt>Role</dt><dd>UI/UX Design Lead</dd></div>
+          <div><dt>Studio</dt><dd>Dunes Creative</dd></div>
+          <div><dt>Status</dt><dd>App in development</dd></div>
+          <div><dt>Timeline</dt><dd>Jul 2026 – Present</dd></div>
+        </dl>
+      </div>
+      <div class="wb-cover">
+        <a class="wb-shot wb-phone" href="Waybox/ui-1227-1.5x/install-live-view.png" target="_blank" rel="noopener" style="--wb-phone-safe-top:#f1f1f1;--wb-phone-safe-bottom:#faf8f3"><span class="wb-phone-screen"><span class="wb-phone-content">
+          <img src="Waybox/ui-1227-1.5x/install-live-view.png" alt="A live view of the coastal road during camera setup" loading="eager">
+        </span></span></a>
+        <a class="wb-shot wb-scroll wb-phone" href="Waybox/light%20home.png" target="_blank" rel="noopener" style="--wb-phone-safe-top:#deddd8;--wb-phone-safe-bottom:#f5f4f0"><span class="wb-phone-screen"><span class="wb-phone-content">
+          <img src="Waybox/light%20home.png" alt="Miles and its controls on the Waybox Home screen" loading="eager">
+        </span></span></a>
+        <a class="wb-shot wb-phone" href="Waybox/ui-1227-1.5x/vlog-preview.png" target="_blank" rel="noopener" style="--wb-phone-safe-top:#f1f1f1;--wb-phone-safe-bottom:#faf8f3"><span class="wb-phone-screen"><span class="wb-phone-content">
+          <img src="Waybox/ui-1227-1.5x/vlog-preview.png" alt="Preview of a road trip vlog" loading="eager">
+        </span></span></a>
+      </div>
+    </section>
+
+    <section class="wb-overview" aria-labelledby="drive-title">
+      <h2 id="drive-title">Designing around the drive</h2>
+      <div class="wb-journey">
+        <figure><a class="wb-shot wb-phone" href="Waybox/ui-1227-1.5x/skill-maps.png" target="_blank" rel="noopener" style="--wb-phone-safe-top:#f1f1f1;--wb-phone-safe-bottom:#faf8f3"><span class="wb-phone-screen"><span class="wb-phone-content"><img src="Waybox/ui-1227-1.5x/skill-maps.png" alt="Connected Maps skill with Apple Maps and Google Maps options" loading="lazy"></span></span></a><figcaption>Connect services</figcaption></figure>
+        <figure><img src="Waybox/drive-miles.jpg" width="880" height="880" alt="A driver speaking to Miles on the dashboard"><figcaption>Talk to Miles on the road</figcaption></figure>
+        <figure><a class="wb-shot wb-phone" href="Waybox/ui-1227-1.5x/memory-home.png" target="_blank" rel="noopener" style="--wb-phone-safe-top:#eeeeee;--wb-phone-safe-bottom:#aaa196"><span class="wb-phone-screen"><span class="wb-phone-content"><img src="Waybox/ui-1227-1.5x/memory-home.png" alt="Memories organized by trip and date" loading="lazy"></span></span></a><figcaption>Revisit a drive</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wb-architecture" id="architecture-title" aria-label="Information architecture">
+      <div class="wb-architecture-scroll">
+        <a class="wb-architecture-image" href="Waybox/00%20%C2%B7%20Information%20Architecture.jpg" target="_blank" rel="noopener" aria-label="View full-size Waybox information architecture">
+          <img src="Waybox/00%20%C2%B7%20Information%20Architecture.jpg" width="2880" height="1542" alt="Waybox information architecture: account creation, optional personalization and Miles setup, followed by Home, Memories, Marketplace, and Profile or Settings." loading="lazy">
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="vlog-title">
+      <div class="wb-row wb-entry">
         <div>
-          <strong>Project scope</strong>
-          <p>Device setup, privacy controls, a skills marketplace, and vlog editing.</p>
+          <h2 id="vlog-title">Bringing AI vlogs to Home</h2>
+          <p>The client’s tests showed interest in AI vlogs. When scheduled generation proved too costly, the client requested a one-tap option.</p>
+          <p>I gave Today’s vlog a dedicated card on Home and kept manual clip selection.</p>
+        </div>
+        <div class="wb-compare" role="group" aria-label="Two ways to start a vlog">
+          <figure>
+            <figcaption>Before</figcaption>
+            <div class="wb-shot wb-phone wb-phone-video"><div class="wb-phone-screen"><div class="wb-phone-content"><video class="wb-flow-video" src="Waybox/flows/manual-vlog.mp4?v=5" poster="Waybox/flows/manual-vlog-poster.jpg?v=5" muted playsinline preload="none" aria-label="Figma prototype recording: open Device Album, select clips, choose style and music, generate a vlog, and keep the new version"></video></div>
+              <div class="wb-player-controls" role="group" aria-label="Before video controls">
+                <button type="button" class="wb-player-toggle" aria-label="Play comparison" title="Play or pause comparison"><svg class="wb-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg><svg class="wb-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+                <input class="wb-player-progress" type="range" min="0" max="1" value="0" step="0.01" aria-label="Seek Before video" disabled>
+                <button type="button" class="wb-player-replay" aria-label="Replay comparison" title="Replay both videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 10V3m0 7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div></div>
+            <p>Device Album → Pick clips → Generate</p>
+          </figure>
+          <figure>
+            <figcaption>After</figcaption>
+            <div class="wb-shot wb-phone wb-phone-video"><div class="wb-phone-screen"><div class="wb-phone-content"><video class="wb-flow-video" src="Waybox/flows/quick-vlog.mp4?v=5" poster="Waybox/flows/quick-vlog-poster.jpg?v=5" muted playsinline preload="none" aria-label="Figma prototype recording: generate a vlog from Home in one tap and keep the new version"></video></div>
+              <div class="wb-player-controls" role="group" aria-label="After video controls">
+                <button type="button" class="wb-player-toggle" aria-label="Play comparison" title="Play or pause comparison"><svg class="wb-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg><svg class="wb-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+                <input class="wb-player-progress" type="range" min="0" max="1" value="0" step="0.01" aria-label="Seek After video" disabled>
+                <button type="button" class="wb-player-replay" aria-label="Replay comparison" title="Replay both videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 10V3m0 7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div></div>
+            <p>Home → Generate now</p>
+          </figure>
         </div>
       </div>
+      <article aria-labelledby="flow-title">
+        <h3 id="flow-title">Designing the generation experience</h3>
+        <div class="wb-generation" role="group" aria-label="Three moments in the generation experience">
+          <figure class="wb-generation-card">
+            <div class="wb-shot wb-phone wb-phone-video wb-raw-video"><div class="wb-phone-screen"><div class="wb-phone-content">
+              <video class="wb-flow-video wb-generation-video" src="Waybox/flows/generation-start.mp4?v=3" poster="Waybox/flows/generation-start-poster.jpg?v=3" muted playsinline preload="metadata" aria-label="Connect to Miles Wi-Fi and start generating a vlog"></video>
+            </div>
+              <div class="wb-player-controls" role="group" aria-label="Start generating video controls">
+                <button type="button" class="wb-player-toggle" aria-label="Play start generating" title="Play or pause"><svg class="wb-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg><svg class="wb-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+                <input class="wb-player-progress" type="range" min="0" max="1" value="0" step="0.01" aria-label="Seek start generating video" disabled>
+                <button type="button" class="wb-player-replay" aria-label="Replay start generating" title="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 10V3m0 7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div></div>
+            <figcaption><strong>Start generating</strong><p>Connect to Miles to transfer clips. AI takes care of the first cut.</p></figcaption>
+          </figure>
+          <figure class="wb-generation-card">
+            <div class="wb-shot wb-phone wb-phone-video wb-raw-video"><div class="wb-phone-screen"><div class="wb-phone-content">
+              <video class="wb-flow-video wb-generation-video" src="Waybox/flows/generation-leave.mp4?v=3" poster="Waybox/flows/generation-leave-poster.jpg?v=3" muted playsinline preload="metadata" aria-label="Leave the generation screen and track progress on Home"></video>
+            </div>
+              <div class="wb-player-controls" role="group" aria-label="Leave anytime video controls">
+                <button type="button" class="wb-player-toggle" aria-label="Play leave anytime" title="Play or pause"><svg class="wb-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg><svg class="wb-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+                <input class="wb-player-progress" type="range" min="0" max="1" value="0" step="0.01" aria-label="Seek leave anytime video" disabled>
+                <button type="button" class="wb-player-replay" aria-label="Replay leave anytime" title="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 10V3m0 7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div></div>
+            <figcaption><strong>Leave anytime</strong><p>Return to Home while generation continues. The card keeps the progress visible.</p></figcaption>
+          </figure>
+          <figure class="wb-generation-card">
+            <div class="wb-shot wb-phone wb-phone-video wb-raw-video"><div class="wb-phone-screen"><div class="wb-phone-content">
+              <video class="wb-flow-video wb-generation-video" src="Waybox/flows/generation-return.mp4?v=3" poster="Waybox/flows/generation-return-poster.jpg?v=3" muted playsinline preload="metadata" aria-label="Dismiss the completion alert, then reopen the new vlog from Home"></video>
+            </div>
+              <div class="wb-player-controls" role="group" aria-label="Return anytime video controls">
+                <button type="button" class="wb-player-toggle" aria-label="Play return anytime" title="Play or pause"><svg class="wb-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg><svg class="wb-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+                <input class="wb-player-progress" type="range" min="0" max="1" value="0" step="0.01" aria-label="Seek return anytime video" disabled>
+                <button type="button" class="wb-player-replay" aria-label="Replay return anytime" title="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 10V3m0 7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div></div>
+            <figcaption><strong>Return anytime</strong><p>Watch from the ready alert, or dismiss it and find the new vlog on Home.</p></figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="wb-row wb-edit">
+        <div>
+          <h3>One tap, still editable</h3>
+          <p>AI creates the first cut. Drivers can reorder or replace clips, change the music and try another style.</p>
+          <p class="wb-iteration-note">Vlog styles are still being explored. The editor shows an earlier set of style options.</p>
+        </div>
+        <div class="wb-pair">
+          <figure class="wb-video-gallery" data-asset="B4" aria-label="AI-generated vlog opening examples">
+            <video class="wb-video" controls muted playsinline preload="metadata"
+              src="Waybox/vlog-openings/d01.mp4" aria-label="AI-generated vlog opening 1 of 5"></video>
+            <figcaption class="wb-video-footer">
+              <span>AI-generated vlog openings</span>
+              <div class="wb-video-nav" hidden>
+                <button type="button" data-video-move="-1" aria-label="Previous opening">←</button>
+                <span class="wb-video-count" aria-live="polite">1 / 5</span>
+                <button type="button" data-video-move="1" aria-label="Next opening">→</button>
+              </div>
+            </figcaption>
+          </figure>
+          <a class="wb-shot wb-editor wb-phone" href="Waybox/ui-1227-1.5x/vlog-editor.png" target="_blank" rel="noopener" style="--wb-phone-safe-top:#f1f1f1;--wb-phone-safe-bottom:#f6f4f2"><span class="wb-phone-screen"><span class="wb-phone-content"><img src="Waybox/ui-1227-1.5x/vlog-editor.png" alt="Full editor with clip order, style and music options" loading="lazy"></span></span></a>
+        </div>
+      </article>
     </section>
 
-    <section class="dunes-section" aria-labelledby="architecture-title">
-      <h2 id="architecture-title">Information Architecture</h2>
-      <figure class="waybox-architecture">
-        <a href="Waybox/00%20%C2%B7%20Information%20Architecture.jpg" target="_blank" rel="noopener">
-          <img src="Waybox/00%20%C2%B7%20Information%20Architecture.jpg" alt="Waybox onboarding leads from account setup and permissions through connecting and installing Miles. The app is organized into Home, Memories, Marketplace, and Profile and Settings." width="1920" height="1110" loading="lazy">
-        </a>
-        <a class="waybox-pin waybox-pin-privacy" href="#privacy-title" aria-label="1: Private Zones" title="Set privacy where you save an address"><span>1</span></a>
-        <a class="waybox-pin waybox-pin-install" href="#install-title" aria-label="2: Camera setup" title="Check the camera view before the first drive"><span>2</span></a>
-        <a class="waybox-pin waybox-pin-alerts" href="#alerts-title" aria-label="3: Device alerts" title="Give urgent device alerts more prominence"><span>3</span></a>
-        <a class="waybox-pin waybox-pin-vlog" href="#vlog-title" aria-label="4: Vlog regeneration" title="Keep the original when regenerating a vlog"><span>4</span></a>
-      </figure>
-      <nav class="waybox-architecture-links" aria-label="Waybox design decisions">
-        <a href="#privacy-title">1. Private Zones</a>
-        <a href="#install-title">2. Camera setup</a>
-        <a href="#alerts-title">3. Device alerts</a>
-        <a href="#vlog-title">4. Vlog regeneration</a>
-      </nav>
-    </section>
-
-    <section class="dunes-section waybox-row" aria-labelledby="privacy-title">
-      <div>
-        <h3 id="privacy-title">1. Set privacy where you save an address</h3>
-        <p class="waybox-lede">I put the Private Zone switch next to the address in onboarding and Settings. In a Private Zone, Miles stops taking photos and uploading related location and trip data.</p>
-      </div>
-      <div class="waybox-screens waybox-screens-single">
-        <figure>
-          <a href="Waybox/private-zone-onboarding.png" target="_blank" rel="noopener" title="Open full-size image">
-            <img src="Waybox/private-zone-onboarding.png" alt="Onboarding screen with a Private Zone switch beneath the home address" width="440" height="880" loading="lazy">
-          </a>
-          <figcaption>Set a Private Zone during onboarding</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="dunes-section waybox-row" aria-labelledby="install-title">
-      <div>
-        <h3 id="install-title">2. Check the camera view before the first drive</h3>
-        <p class="waybox-lede">I added a live preview so drivers can check that the road is centered and the lens is clear. If the view is off, they can adjust the mount and check again.</p>
-      </div>
-      <div class="waybox-screens waybox-screens-install">
-        <figure>
-          <a href="Waybox/install-position.png" target="_blank" rel="noopener" title="Open full-size image">
-            <img src="Waybox/install-position.png" alt="Illustrated guide showing where to place Miles on the dashboard" width="440" height="880" loading="lazy">
-          </a>
-          <figcaption>Find a spot on the dashboard</figcaption>
-        </figure>
-        <figure>
-          <a href="Waybox/install-live-view.png" target="_blank" rel="noopener" title="Open full-size image">
-            <img src="Waybox/install-live-view.png" alt="Live camera view with the road centered and a Looks good button" width="440" height="880" loading="lazy">
-          </a>
-          <figcaption>Check the angle in the live view</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="dunes-section waybox-row" aria-labelledby="alerts-title">
-      <div>
-        <h3 id="alerts-title">3. Give urgent device alerts more prominence</h3>
-        <p class="waybox-lede">I put required updates at the top of Home because Miles needs the update to keep working. The storage alert sits below the controls and gives users the option to handle it later.</p>
-      </div>
-      <div class="waybox-screens waybox-screens-single">
-        <figure class="waybox-screen-crop">
-          <a href="Waybox/home-device-alerts.png" target="_blank" rel="noopener" title="Open full-size image">
-            <img src="Waybox/home-device-alerts.png" alt="Waybox Home with Update Now at the top and a storage warning below the device controls offering Manage and Later" width="440" height="1012" loading="lazy">
-          </a>
-        </figure>
-      </div>
-    </section>
-
-    <section class="dunes-section waybox-row" aria-labelledby="vlog-title">
-      <div>
-        <h3 id="vlog-title">4. Keep the original when regenerating a vlog</h3>
-        <p class="waybox-lede">I designed regeneration to keep the original vlog safe. Users can retry if it fails, or preview a new cut and save it alongside the original.</p>
-      </div>
-      <div class="waybox-screens">
-        <figure>
-          <a href="Waybox/vlog-regeneration-failed.png" target="_blank" rel="noopener" title="Open full-size image">
-            <img src="Waybox/vlog-regeneration-failed.png" alt="Regeneration error explaining that the current vlog has not changed, with options to try again or go back to the original" width="440" height="880" loading="lazy">
-          </a>
-          <figcaption>Retry or return to the original</figcaption>
-        </figure>
-        <figure>
-          <a href="Waybox/vlog-new-version.jpg" target="_blank" rel="noopener" title="Open full-size image">
-            <img src="Waybox/vlog-new-version.jpg" alt="Preview of a generated vlog with options to keep it, edit again, or discard it" width="440" height="880" loading="lazy">
-          </a>
-          <figcaption>Preview before keeping the new version</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="dunes-section waybox-row" aria-labelledby="kit-title">
-      <div>
+    <section aria-labelledby="kit-title">
+      <div class="wb-kit-head">
         <h2 id="kit-title">One UI kit for light and dark</h2>
-        <p class="waybox-lede">I built a Figma UI kit so buttons, bottom sheets, and toasts work the same way in both themes.</p>
+        <button type="button" role="switch" aria-checked="true" class="wb-switch">Light mode <span aria-hidden="true"></span></button>
       </div>
-      <div>
-        <div class="waybox-screens">
-          <figure class="waybox-screen-crop">
-            <a href="Waybox/home-light.jpg" target="_blank" rel="noopener" title="Open full-size image">
-              <img src="Waybox/home-light.jpg" alt="Home with Miles connected in light mode" width="440" height="1559" loading="lazy">
-            </a>
-            <figcaption>Home in light mode</figcaption>
-          </figure>
-          <figure class="waybox-screen-crop">
-            <a href="Waybox/home-dark.jpg" target="_blank" rel="noopener" title="Open full-size image">
-              <img src="Waybox/home-dark.jpg" alt="The matching Home screen in dark mode" width="440" height="1559" loading="lazy">
-            </a>
-            <figcaption>Home in dark mode</figcaption>
-          </figure>
-        </div>
-        <div class="waybox-kit">
-          <figure>
-            <a href="Waybox/kit-buttons.jpg" target="_blank" rel="noopener" title="Open full-size image">
-              <img src="Waybox/kit-buttons.jpg" alt="Figma button variants in light and dark, including pressed, disabled, and loading states" width="756" height="602" loading="lazy">
-            </a>
-            <figcaption>Button variants</figcaption>
-          </figure>
-          <figure>
-            <a href="Waybox/kit-bottom-sheet.jpg" target="_blank" rel="noopener" title="Open full-size image">
-              <img src="Waybox/kit-bottom-sheet.jpg" alt="Reusable bottom sheet variants in the Waybox Figma UI kit" width="692" height="1200" loading="lazy">
-            </a>
-            <figcaption>Bottom sheets</figcaption>
-          </figure>
-          <figure>
-            <a href="Waybox/kit-toast.jpg" target="_blank" rel="noopener" title="Open full-size image">
-              <img src="Waybox/kit-toast.jpg" alt="Toast variants from the shared Figma UI kit" width="920" height="238" loading="lazy">
-            </a>
-            <figcaption>Toasts</figcaption>
-          </figure>
+      <div class="wb-kit">
+        <div class="wb-sample wb-home wb-phone wb-scroll"><div class="wb-phone-screen"><div class="wb-phone-content">
+          <img src="Waybox/light%20home.png" width="418" height="2048" alt="Home in light mode" loading="lazy">
+          <img src="Waybox/Home/Overview/Expanded/Storage%20Full/Dark.png" width="660" height="3371" alt="Home in dark mode" loading="eager">
+        </div></div></div>
+        <div class="wb-parts">
+          <div class="wb-sample wb-color-control">
+            <img src="Waybox/Home/Home/Light%20color/Property%201%3DDefault.png" width="500" height="501" alt="Light color control" loading="lazy">
+            <img src="Waybox/Home/Home/State%3DDefault%2C%20Theme%3DDark.png" width="500" height="501" alt="" loading="lazy">
+          </div>
+          <div class="wb-sample wb-volume">
+            <img src="Waybox/Home/Overview/Expanded/light%20mosde.png" width="284" height="225" alt="Volume control" loading="lazy">
+            <img src="Waybox/Home/Home/Control%3DVolume%2C%20Theme%3DDark.png" width="284" height="225" alt="" loading="lazy">
+          </div>
+          <div class="wb-sample wb-auto-capture">
+            <img src="Waybox/Home/Overview/Expanded/Auto%20Capture.png" width="284" height="225" alt="Auto Capture control" loading="lazy">
+            <img src="Waybox/Home/Home/Control%3DAuto%20Capture%2C%20Theme%3DDark.png" width="284" height="225" alt="" loading="lazy">
+          </div>
+          <div class="wb-sample wb-primary">
+            <img src="Waybox/Core%20Components/Core%20Components/Style%3DPrimary%2C%20State%3DDefault%2C%20Theme%3DLight.png" width="465" height="75" alt="Primary button, default state" loading="lazy">
+            <img src="Waybox/Core%20Components/Core%20Components/Style%3DPrimary%2C%20State%3DDefault%2C%20Theme%3DDark.png" width="465" height="75" alt="" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="dunes-section" aria-labelledby="handoff-title">
-      <h2 id="handoff-title">A reusable prompt for UI handoff</h2>
-      <p class="waybox-lede">I wrote a reusable prompt to help coding agents plan, implement, and check UI changes in Waybox.</p>
-      <details class="waybox-prompt">
-        <summary>View prompt template</summary>
-        <div class="waybox-prompt-body">
-          <p>Implement a UI change in the existing Waybox mobile app. It may be a screen, a section, or an individual UI element.</p>
-          <div class="waybox-prompt-fields">
-            <p><strong>Request:</strong> [What should be added or changed?]</p>
-            <p><strong>Placement:</strong> [Where should it appear? For a new screen or flow, where does the user start?]</p>
-            <p><strong>User goal:</strong> [What should the user be able to see or do?]</p>
-            <p><strong>Requirements:</strong> [Required content, actions, states, or business rules.]</p>
-            <p><strong>Restrictions:</strong> [What must not be changed or done?]</p>
-          </div>
-          <div>
-            <p><strong>Design references</strong></p>
-            <ul>
-              <li><strong>Approved Waybox designs (optional):</strong> [Add direct Figma links or codebase paths for relevant screens, sections, or UI elements.]</li>
-              <li><a href="https://www.figma.com/design/uL1ALml8F7R0PCttfgFRBU/waybox-app--UI-kit-building-?node-id=9002-1128">Waybox UI Kit</a></li>
-            </ul>
-          </div>
-          <ol>
-            <li><strong>Plan first.</strong> Review the existing code and design references. Explain what happens when the user interacts with the UI and which screens, dialogs, or states need to change. Flag open product decisions and missing data. Share the plan and wait for explicit approval before editing files.</li>
-            <li><strong>After approval, implement the plan</strong> using the app’s existing components, theme tokens, navigation patterns, and data services. Flag missing API dependencies and keep sample data in previews or tests. If a new screen, action, or flow change falls outside the approved scope, get approval before implementing it.</li>
-            <li><strong>Run the relevant project checks.</strong> If the app can run, verify the change in context from the actual entry point, including cancellation and back navigation where relevant. Check Light and Dark mode. Summarize what changed, what you verified, and anything still open.</li>
-          </ol>
-        </div>
-      </details>
+    <section class="wb-reflection" aria-labelledby="reflection-title">
+      <h2 id="reflection-title">What I learned</h2>
+      <div>
+        <p>When development costs and user feedback changed the direction of the vlog feature, I had to revisit not only the generation flow but also related experiences across the app.</p>
+        <p>Preparing the entire mobile app for handoff taught me how much time is needed to validate navigation, transitions, and edge cases. Next time, I would build more frequent cross-functional reviews into the design process rather than leaving these checks until final delivery.</p>
+      </div>
     </section>
+    <a class="wb-next" href="ecornell-reporting-assistant.html" target="_top" aria-label="Next project, eCornell AI Reporting Assistant">
+      <img src="eCornell%20AI%20Reporting%20Assistant/dashboard-overview.png" alt="" width="2940" height="1670" loading="lazy">
+      <span><small>Next project</small>eCornell AI Reporting Assistant</span>
+      <span aria-hidden="true">→</span>
+    </a>
   </main>
   <script src="assets/js/selected-work-context.js"></script>
+  <script src="assets/js/waybox-case.js"></script>
 </body>
 </html>

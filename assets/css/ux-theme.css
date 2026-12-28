@@ -4,7 +4,7 @@
   --ux-muted: #615f59;
   --ux-label: #706e67;
   --ux-line: #cfcdc6;
-  --ux-rule: 1px dashed var(--ux-line);
+  --ux-rule: none;
   --ux-gutter: clamp(20px, 4.45vw, 76px);
   --ux-rail-inset: 20px;
   --ux-column-gap: clamp(24px, 3.35vw, 48px);

@@ -1,0 +1,51 @@
+/* Same-origin navigation stays native. Browsers without cross-document View
+   Transitions simply navigate normally, without delaying links or history. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+:root[data-project-transition]::view-transition-group(root) {
+  animation: none;
+}
+
+:root[data-project-transition]::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+
+:root[data-project-transition]::view-transition-old(root),
+:root[data-project-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-project-transition="enter"]::view-transition-new(root) {
+  z-index: 1;
+  animation: project-slide-in 380ms cubic-bezier(.22, .75, .25, 1) both;
+}
+
+:root[data-project-transition="exit"]::view-transition-old(root) {
+  z-index: 1;
+  animation: project-slide-out 300ms cubic-bezier(.4, 0, .8, .4) both;
+}
+
+@keyframes project-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes project-slide-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

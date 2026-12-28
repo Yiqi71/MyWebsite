@@ -24,9 +24,21 @@ if (portfolioProjectId !== "portfolio-5" && portfolioProjectId !== "portfolio-6"
         }
 
         document.title = project.title || "Portfolio Detail";
-        detailRoot.innerHTML = (project.images || [])
-            .map((src, index) => `<img src="${src}" alt="${project.title || "Portfolio project"} page ${index + 1}">`)
-            .join("");
+        const pages = (project.images || []).map((src, index) => {
+            if (index === 0 && src === project.cover) return "";
+            return `<img src="${src}" alt="${project.title} page ${index + 1}">`;
+        });
+        detailRoot.innerHTML = `
+            <section class="project-hero">
+                <div class="project-detail-summary">
+                    <h1>${project.title}</h1>
+                    <p>${project.description}</p>
+                </div>
+                <a class="hero-image" href="${project.cover}" target="_blank" rel="noopener">
+                    <img src="${project.cover}" alt="${project.title} cover">
+                </a>
+            </section>
+        ` + pages.join("");
     })
     .catch(error => {
         console.error("Failed to load portfolio project data:", error);

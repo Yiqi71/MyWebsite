@@ -20,14 +20,22 @@ fetch("data/projects.json")
       const detailHtml = renderDetailBlocks(project.detail);
       document.title = project.title;
       document.getElementById('project-detail').innerHTML = `
-        <div class="project-detail-summary">
-          <h1>${project.title}</h1>
-          <p>${project.description}</p>
-          <p>${project.group}</p>
-          <p>${project.date}</p>
-        </div>
-        <img src="${project.image}" alt="${project.title}" width="600">
+        <section class="project-hero">
+          <div class="project-detail-summary">
+            <h1>${project.title}</h1>
+            <p>${project.description}</p>
+            <p>${project.group}</p>
+            <p>${project.date}</p>
+          </div>
+          <a class="hero-image" href="${project.image}" target="_blank" rel="noopener">
+            <img src="${project.image}" alt="${project.title}">
+          </a>
+        </section>
       ` + detailHtml;
+      const cover = document.querySelector('#project-detail .hero-image');
+      const image = cover.querySelector('img');
+      image.addEventListener('error', () => cover.remove(), { once: true });
+      if (image.complete && !image.naturalWidth) cover.remove();
     } else {
       document.getElementById('project-detail').innerHTML = "<p>Coming soon...</p>";
     }

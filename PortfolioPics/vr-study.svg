@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 376" fill="#262825">
+  <title>VR interview study design</title>
+  <defs>
+    <g id="person"><circle cy="-7" r="5"/><path d="M-9 10V7a9 9 0 0 1 18 0v3Z"/></g>
+    <g id="row">
+      <use href="#person"/><use href="#person" x="30"/><use href="#person" x="60"/><use href="#person" x="90"/><use href="#person" x="120"/>
+      <use href="#person" x="150"/><use href="#person" x="180"/><use href="#person" x="210"/><use href="#person" x="240"/><use href="#person" x="270"/>
+    </g>
+  </defs>
+  <rect width="640" height="376" fill="#e5e9e5"/>
+  <g transform="translate(50 62)" fill="#40615a">
+    <use href="#row"/><use href="#row" y="36"/><use href="#row" y="72"/><use href="#row" y="108"/><use href="#row" y="144"/>
+    <use href="#person" y="180"/><use href="#person" x="30" y="180"/><use href="#person" x="60" y="180"/><use href="#person" x="90" y="180"/>
+    <use href="#person" x="120" y="180"/><use href="#person" x="150" y="180"/><use href="#person" x="180" y="180"/><use href="#person" x="210" y="180"/>
+  </g>
+  <path d="M374 48V328" stroke="#b4bfb8"/>
+  <g font-family="Arial,sans-serif" font-size="20">
+    <text x="42" y="319" font-family="Georgia,serif" font-size="34">58 participants</text>
+    <text x="412" y="74">Per participant</text>
+    <text x="412" y="153" font-family="Georgia,serif" font-size="60">2</text>
+    <text x="412" y="185">AI-led segments</text>
+    <text x="412" y="272" font-family="Georgia,serif" font-size="60">1</text>
+    <text x="412" y="304">Human-led segment</text>
+  </g>
+</svg>
