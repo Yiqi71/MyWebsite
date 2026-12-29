@@ -29,10 +29,14 @@ if (portfolioProjectId !== "portfolio-5" && portfolioProjectId !== "portfolio-6"
             return `<img src="${src}" alt="${project.title} page ${index + 1}">`;
         });
         detailRoot.innerHTML = `
-            <section class="project-hero">
-                <div class="project-detail-summary">
-                    <h1>${project.title}</h1>
-                    <p>${project.description}</p>
+            <section class="project-hero case-hero">
+                <div class="project-detail-summary case-hero-copy">
+                    <h1>${project.title}${project.subtitle ? ` <span>${project.subtitle}</span>` : ""}</h1>
+                    <div class="case-intro"><p>${project.description}</p></div>
+                    <dl class="case-meta">
+                        ${project.focus ? `<div><dt>Focus</dt><dd>${project.focus}</dd></div>` : ""}
+                        ${project.timeline ? `<div><dt>Timeline</dt><dd>${project.timeline}</dd></div>` : ""}
+                    </dl>
                 </div>
                 <a class="hero-image" href="${project.cover}" target="_blank" rel="noopener">
                     <img src="${project.cover}" alt="${project.title} cover">

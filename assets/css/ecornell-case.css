@@ -16,7 +16,7 @@
 
 .ecornell-demo,
 .ecornell-screens {
-  --ecornell-image-inset: clamp(14px, 2.2vw, 28px);
+  --ecornell-image-inset: 24px;
 }
 
 :is(.ecornell-screens, .ecornell-gallery-panel:not([hidden])) {
@@ -27,7 +27,9 @@
 
 .ecornell-screens {
   margin-top: clamp(24px, 4vw, 40px);
-  padding-inline: calc(var(--ecornell-image-inset) + 1px);
+  padding: var(--ecornell-image-inset);
+  background: var(--ux-case-card);
+  border-radius: var(--ux-case-card-radius);
 }
 
 .ecornell-figure {
@@ -36,12 +38,24 @@
 }
 
 .ecornell-demo .dunes-demo-tabs {
-  flex-wrap: wrap;
+  --tab-width: 160px;
 }
 
 .ux-detail-page .ecornell-demo .dunes-demo-tabs:not([hidden]) + .ecornell-gallery {
   padding: var(--ecornell-image-inset);
 }
+
+/* A single illustration uses the full card; center the single comparison screenshot. */
+.ecornell-screens:has(> :only-child),
+.ecornell-gallery-panel:not([hidden]):has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ecornell-gallery-panel:not([hidden]):has(> :only-child) > .ecornell-figure {
+  width: min(100%, 760px);
+  justify-self: center;
+}
+.ecornell-gallery .ecornell-figure img,
+.ecornell-screens .ecornell-figure img { border-radius: 14px; }
 
 .ecornell-figure a {
   display: block;
@@ -68,8 +82,19 @@
   object-fit: contain;
 }
 
+@media (max-width: 750px) {
+  .ecornell-demo, .ecornell-screens { --ecornell-image-inset: 14px; }
+}
+
 @media (max-width: 640px) {
   :is(.ecornell-screens, .ecornell-gallery-panel:not([hidden])) {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Match screenshot heights using their original aspect ratios (no cropping). */
+@media (min-width: 641px) {
+  .ecornell-screens.ecornell-dashboard-comparison {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.760479042fr);
   }
 }

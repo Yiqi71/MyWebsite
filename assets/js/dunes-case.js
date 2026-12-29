@@ -11,8 +11,10 @@ document.querySelectorAll(".dunes-demo").forEach(demo => {
   const tabList = demo.querySelector(".dunes-demo-tabs");
   const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+  tabList.style.setProperty("--tab-count", tabs.length);
 
   function selectDemo(index) {
+    tabList.style.setProperty("--active-tab", index);
     tabs.forEach((tab, position) => {
       const selected = position === index;
       const panel = panels[position];

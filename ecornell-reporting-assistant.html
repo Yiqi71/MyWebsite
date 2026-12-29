@@ -24,15 +24,19 @@
     <a href="./#portfolio" data-selected-work-back>← Back</a>
   </header>
   <main id="case-main">
-    <section class="dunes-hero project-hero" aria-labelledby="case-title">
-      <div class="ecornell-hero-copy">
-        <p class="dunes-kicker project-meta"><span class="project-tag">Cornell MPS team project</span> <span class="project-tag">Sponsored by eCornell</span> Sep–Dec 2026</p>
-        <h1 id="case-title">eCornell AI Reporting Assistant</h1>
-        <p class="dunes-intro">Our prototype helps eCornell admins create and review learner progress reports.</p>
-        <div class="ecornell-role">
-          <strong>UX and Admin Workflow Designer</strong>
+    <section class="dunes-hero project-hero case-hero" aria-labelledby="case-title">
+      <div class="ecornell-hero-copy case-hero-copy">
+        <h1 id="case-title">eCornell <span>AI Reporting Assistant</span></h1>
+        <div class="case-intro">
+          <p>Our prototype helps eCornell admins create and review learner progress reports.</p>
           <p>I led the workflow analysis, prototyped report creation and built the dashboard in Vue.</p>
         </div>
+        <dl class="case-meta">
+          <div><dt>Role</dt><dd>UX and Admin Workflow Designer</dd></div>
+          <div><dt>Client</dt><dd>eCornell</dd></div>
+          <div><dt>Project</dt><dd>Cornell MPS team prototype</dd></div>
+          <div><dt>Timeline</dt><dd>Sep–Dec 2026</dd></div>
+        </dl>
       </div>
       <figure class="ecornell-figure">
         <a href="eCornell%20AI%20Reporting%20Assistant/dashboard-overview.png" target="_blank" rel="noopener" title="Open full-size image">
@@ -83,13 +87,10 @@
 
     <section class="dunes-section" aria-labelledby="workflow-title">
       <h2 id="workflow-title">Information Architecture</h2>
-      <div class="ecornell-screens">
-        <figure class="ecornell-figure">
-          <a href="eCornell%20AI%20Reporting%20Assistant/reporting-information-architecture.jpg" target="_blank" rel="noopener" title="Open full-size image">
-            <img src="eCornell%20AI%20Reporting%20Assistant/reporting-information-architecture.jpg" alt="Design-stage workflow showing templates and chat as entry points, with standard reports sharing a detail view and connecting to report history, version history, and comparison" width="1920" height="1080" loading="lazy">
-          </a>
-          <figcaption>How templates, chat, and report history fit together.</figcaption>
-        </figure>
+      <div class="case-architecture-scroll">
+        <a class="case-architecture-image" href="eCornell%20AI%20Reporting%20Assistant/reporting-information-architecture.jpg" target="_blank" rel="noopener" aria-label="View full-size eCornell information architecture">
+          <img src="eCornell%20AI%20Reporting%20Assistant/reporting-information-architecture.jpg" alt="Design-stage workflow showing templates and chat as entry points, with standard reports sharing a detail view and connecting to report history, version history, and comparison" width="1920" height="1080" loading="lazy">
+        </a>
       </div>
     </section>
 
@@ -143,7 +144,7 @@
     <section class="dunes-section" aria-labelledby="dashboard-title">
       <h2 id="dashboard-title">From report history to a dashboard</h2>
       <p>The old home page mainly showed recent reports. After client feedback, I redesigned and built a Vue dashboard so admins could track key metrics over time across contracts.</p>
-      <div class="ecornell-screens">
+      <div class="ecornell-screens ecornell-dashboard-comparison">
         <figure class="ecornell-figure">
           <a href="eCornell%20AI%20Reporting%20Assistant/dashboard-before-wireframe.jpg" target="_blank" rel="noopener" title="Open full-size image">
             <img src="eCornell%20AI%20Reporting%20Assistant/dashboard-before-wireframe.jpg" alt="Early home screen wireframe with data refresh notices and a list of recent reports" width="2160" height="1350" loading="lazy">

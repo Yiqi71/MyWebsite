@@ -2,7 +2,7 @@
   --wb-gap: clamp(12px, 1.65vw, 24px);
   --wb-space: clamp(32px, 4vw, 56px);
   --wb-section: clamp(32px, 3.2vw, 48px);
-  --wb-surface: #eae8e1;
+  --wb-surface: var(--ux-case-card);
   --wb-body: 1rem;
 }
 .waybox-page section { padding-block: var(--wb-section); }
@@ -72,17 +72,10 @@
 }
 .wb-journey .wb-shot { height: 100%; width: auto; }
 .wb-journey figure > img { width: min(100%, 17vw, 220px); height: auto; mix-blend-mode: multiply; }
-/* Full product architecture: use the exported diagram's own heading. */
-.wb-architecture-scroll { max-width: 1000px; margin-inline: auto; overflow-x: auto; border-radius: 16px; }
-.wb-architecture-image { display: block; width: 100%; }
-.wb-architecture-image img { display: block; width: 100%; height: auto; }
-.wb-architecture-image:focus-visible { outline: 2px solid var(--ux-ink); outline-offset: -3px; }
-@media (max-width: 700px) {
-  .wb-architecture-image { min-width: 700px; }
-}
+.waybox-page section.wb-architecture { border-top: 0; }
 .wb-demo, .wb-kit, .wb-pair {
   background: var(--wb-surface);
-  border-radius: 22px;
+  border-radius: var(--ux-case-card-radius);
   padding: 24px;
 }
 .wb-demo { margin-top: 20px; display: grid; grid-template-columns: minmax(0,1fr); }

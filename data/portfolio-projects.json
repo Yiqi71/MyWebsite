@@ -2,6 +2,9 @@
   {
     "id": "portfolio-1",
     "title": "Chirp",
+    "subtitle": "Community service platform",
+    "focus": "Service design",
+    "timeline": "Feb–Oct 2025",
     "description": "A service that connects older adults with local services and emergency responders.",
     "cover": "PortfolioPics/1-1.png",
     "images": [
@@ -16,6 +19,9 @@
   {
     "id": "portfolio-2",
     "title": "UnderCurrent",
+    "subtitle": "Reflection app",
+    "focus": "UI/UX design",
+    "timeline": "Sep–Dec 2025",
     "description": "A reflection app that helps fans explore what shapes emotional risk.",
     "cover": "PortfolioPics/2-1.png",
     "images": [
@@ -30,6 +36,9 @@
   {
     "id": "portfolio-3",
     "title": "Legends at NYU",
+    "subtitle": "Collaborative board game",
+    "focus": "Board game design",
+    "timeline": "Oct 2024–Dec 2025",
     "description": "A collaborative board game that helps international students get involved at NYU.",
     "cover": "PortfolioPics/3-1.png",
     "images": [
@@ -43,6 +52,9 @@
   {
     "id": "portfolio-4",
     "title": "Behind the Ad Slot",
+    "subtitle": "AI-powered shopping experience",
+    "focus": "AI-powered website",
+    "timeline": "Nov–Dec 2025",
     "description": "An AI-powered website that recommends products based on the style of an outfit and its surroundings.",
     "cover": "PortfolioPics/behind-ad-slot-cover.png",
     "images": [

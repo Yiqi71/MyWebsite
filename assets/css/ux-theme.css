@@ -4,6 +4,8 @@
   --ux-muted: #615f59;
   --ux-label: #706e67;
   --ux-line: #cfcdc6;
+  --ux-case-card: #eae8e1;
+  --ux-case-card-radius: 22px;
   --ux-rule: none;
   --ux-gutter: clamp(20px, 4.45vw, 76px);
   --ux-rail-inset: 20px;
